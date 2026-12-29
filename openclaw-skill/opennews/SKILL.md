@@ -1,6 +1,6 @@
 ---
 name: opennews
-description: "Real-time crypto, equities, macro, and financial market news aggregator — 220+ data sources across 4 categories covering digital assets, U.S. stocks, semiconductors, AI infrastructure, supply chains, commodities, rates, policy, and market-moving social/news signals. Sources include Bloomberg, Reuters, FT, CNBC, CoinDesk, Twitter/X, Binance, Coinbase, OKX, price/funding/liquidation/smart money alerts, and US options flow. AI-analyzed with impact score, trading signals, and bilingual summaries. **Free tools available without token**."
+description: "Real-time crypto, equities, macro, and financial market news aggregator — 220+ data sources across 4 categories covering digital assets, U.S. stocks, semiconductors, AI infrastructure, supply chains, commodities, rates, policy, and market-moving social/news signals. Sources include Bloomberg, Reuters, FT, CNBC, CoinDesk, Twitter/X, Binance, Coinbase, OKX, price/funding/liquidation/smart money alerts, and US options flow. Also queries US equity options: unusual contracts, sweeps, implied volatility, skew, and open interest. AI-analyzed with impact score, trading signals, and bilingual summaries. **Free tools available without token**."
 
 user-invocable: true
 metadata:
@@ -373,6 +373,99 @@ curl -s -X POST "https://ai.6551.io/open/finance-enhance/crypto-holding-changes"
   -H "Content-Type: application/json" \
   -d '{"address": "0x...", "chain": "ethereum", "change_types": ["increase", "decrease"], "auto_collect": false, "limit": 100}'
 ```
+
+---
+
+## US Equity Options Operations
+
+These authenticated endpoints cover US equity options and require a Max plan. Responses are wrapped as `{"success": true, "data": ...}`.
+
+- Unknown or invalid parameters return HTTP 400. Omit a parameter instead of sending an empty string.
+- `ticker` accepts `MRNA`, `US.MRNA`, or `BRK.B`. Weekly SPX contracts are under `SPXW`.
+- IV values are decimals: `0.83` means 83%. `iv_rank` is 0-100. Times are UTC.
+- Omit `ticker` in `unusual-contracts` and `flow-alerts` to scan the whole market.
+- `as_of` is the time of the data itself.
+
+| Question | Endpoint |
+|---|---|
+| Which contracts trade unusually? | `unusual-contracts` |
+| Any large trades or sweeps? | `flow-alerts` |
+| Is IV high or low? | `volatility` |
+| Are calls or puts priced richer? | `skew` |
+| How does today's volume compare to normal? | `summary` |
+| Did yesterday's activity become open positions? | `oi-change` |
+
+### Unusual Contracts
+
+Sorted by volume, highest first. Optional: `ticker`, `min_volume_oi_ratio` (default 1), `min_premium` in USD (default 0 per ticker, 1000000 market-wide), `min_iv_change` (`0.1` = 10 points), `date` (`YYYY-MM-DD`, default latest), `limit` (1-50, default 20). `volume_oi_ratio` is `null` when open interest is 0.
+
+```bash
+curl -s -X POST "https://ai.6551.io/open/options/unusual-contracts" \
+  -H "Authorization: Bearer $OPENNEWS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"ticker":"MRNA","min_volume_oi_ratio":2,"limit":20}'
+```
+
+### Flow Alerts
+
+Optional: `ticker`, `sweep_only`, `min_premium` in USD (default 100000 per ticker, 500000 market-wide), `min_volume_oi_ratio`, `type` (`call` or `put`), `newer_than` / `older_than` (ISO-8601), `limit` (1-50, default 20).
+
+```bash
+curl -s -X POST "https://ai.6551.io/open/options/flow-alerts" \
+  -H "Authorization: Bearer $OPENNEWS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"ticker":"NVDA","sweep_only":true,"limit":20}'
+```
+
+### Volatility
+
+Required: `ticker`. Optional: `history_days` (1-250, default 30). Returns `current`, `iv_change_1d`, `iv_change_5d`, `by_tenor`, `term_structure`, and `history`. A `null` `rv` in recent rows means realized volatility is not known yet, not 0.
+
+```bash
+curl -s -X POST "https://ai.6551.io/open/options/volatility" \
+  -H "Authorization: Bearer $OPENNEWS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"ticker":"TSLA","history_days":30}'
+```
+
+### Skew
+
+Required: `ticker`, `expiry` (`YYYY-MM-DD`; take one from `term_structure` in the volatility response). Optional: `delta` (`10` or `25`, default 25), `history_days` (1-250, default 30). An expiry that is not listed returns no data.
+
+```bash
+curl -s -X POST "https://ai.6551.io/open/options/skew" \
+  -H "Authorization: Bearer $OPENNEWS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"ticker":"AAPL","expiry":"<YYYY-MM-DD>","delta":25}'
+```
+
+### Summary
+
+Required: `ticker`. Optional: `days` (1-30, default 1). `call_volume_ratio_30d` and `put_volume_ratio_30d` compare the day's volume to its 30-day average and read low while the market is open.
+
+```bash
+curl -s -X POST "https://ai.6551.io/open/options/summary" \
+  -H "Authorization: Bearer $OPENNEWS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"ticker":"AMD","days":5}'
+```
+
+### Open Interest Change
+
+Required: `ticker`. Optional: `direction` (`increase` or `decrease`, default `increase`), `limit` (1-50, default 20).
+
+```bash
+curl -s -X POST "https://ai.6551.io/open/options/oi-change" \
+  -H "Authorization: Bearer $OPENNEWS_TOKEN" \
+  -H "Content-Type: application/json" \
+  -d '{"ticker":"MRNA","direction":"increase"}'
+```
+
+### Reading the Results
+
+- Ask-side or bid-side premium shows which side was more aggressive. It does not establish a bullish or bearish view, especially when `has_multileg` is true.
+- Volume above open interest suggests new positions but does not prove it. Check `oi-change` on the next trading day.
+- Market-wide unusual contracts are dominated by short-dated index and ETF options such as SPY and QQQ.
 
 ---
 

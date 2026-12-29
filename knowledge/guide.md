@@ -299,6 +299,16 @@ For stock-disclosure tools, preserve evidence boundaries in answers. House PTR a
 
 For the MCP tool, pass `change_types` as a comma-separated string such as `"increase,decrease"`. `get_crypto_holding_changes` defaults `auto_collect` to false; call `get_crypto_holdings` first with `auto_collect=true` or `force_collect=true` when you need to populate a fresh wallet snapshot.
 
+### US Equity Options (Max plan)
+- **get_unusual_option_contracts**: US options unusual activity: high volume vs. open interest, premium, IV change
+- **get_option_flow_alerts**: Large-premium option trades and sweeps, by ticker or market-wide
+- **get_option_volatility**: Implied volatility: current level, IV rank, term structure, history
+- **get_option_skew**: Risk-reversal skew history for one expiry (10 or 25 delta)
+- **get_option_summary**: Daily call/put volume, open interest, premium, volume vs. 30-day average
+- **get_option_oi_change**: Contracts with the largest open interest increase or decrease
+
+IV values are decimals (0.83 means 83%). Ask-side or bid-side premium shows which side was more aggressive, not a bullish or bearish view. Volume above open interest does not prove new positions; check `get_option_oi_change` on the next trading day.
+
 ### Real-time
 - **subscribe_latest_news**: WebSocket live feed with optional filters by coins, engine types
 
@@ -328,6 +338,7 @@ Raw `news_wss` protocol summary:
 15. **13F manager directory**: `list_institution_managers(search="Berkshire", limit=5)` — find staged manager CIKs and filing coverage
 16. **13F holdings evidence**: `get_institution_stock_holdings(institution="0001067983", limit=25)` — inspect delayed SEC manager filing evidence
 17. **On-chain holdings evidence**: `get_crypto_holdings(address="0x...", chain="ethereum", token_symbol="ETH")` — inspect visible wallet-balance evidence
+18. **Options activity check**: `get_option_summary(ticker="NVDA")`, then `get_unusual_option_contracts(ticker="NVDA")` and `get_option_flow_alerts(ticker="NVDA", sweep_only=true)`; next trading day, `get_option_oi_change(ticker="NVDA")`
 
 ## Data Structure
 

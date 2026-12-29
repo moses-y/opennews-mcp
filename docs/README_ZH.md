@@ -340,6 +340,7 @@ cp -r openclaw-skill/opennews ~/.openclaw/skills/
 | "BTC 相关新闻" | 按币种筛选 |
 | "Bloomberg 的文章" | 按来源筛选 |
 | "行情异动信号" | 按引擎类型筛选 (market) |
+| "NVDA 期权异动" | 查询异动合约和扫单 |
 | "AI 评分 80 以上的重要新闻" | 高分筛选 |
 | "看涨信号" | 按交易信号筛选 (long) |
 | "订阅实时新闻" | WebSocket 实时更新 |
@@ -371,9 +372,17 @@ cp -r openclaw-skill/opennews ~/.openclaw/skills/
 | | `get_institution_stock_holdings` | 查询一个 manager 的延迟 SEC Form 13F 股票持仓披露 |
 | | `get_crypto_holdings` | 查询机构或地址的钱包可见链上持仓证据 |
 | | `get_crypto_holding_changes` | 查询相邻快照之间的链上持仓变化 |
+| 期权 | `get_unusual_option_contracts` | 美股期权异动合约：成交量/未平仓量、权利金、IV 变化 |
+| | `get_option_flow_alerts` | 期权大单与扫单，可查单个标的或全市场 |
+| | `get_option_volatility` | 隐含波动率：当前值、IV Rank、期限结构、历史 |
+| | `get_option_skew` | 指定到期日的风险逆转偏斜历史（10 或 25 delta） |
+| | `get_option_summary` | 每日看涨/看跌成交量、未平仓量、权利金、30 日均量倍数 |
+| | `get_option_oi_change` | 未平仓量增加或减少最多的合约 |
 | 实时 | `subscribe_latest_news` | WebSocket 实时推送，支持币种和引擎类型过滤 |
 
 对于跨市场或同名公司，请先查看 `ambiguity_candidates[]`，再用且只用一个精确 selector 重试。MCP 工具支持 `canonical_issuer_id`、`ticker`、`cik`、`krx_stock_code`、`dart_corp_code`，或 `identifier` + `identifier_type` + `market`；原始 HTTP 调用方应使用通用 `identifier` 形式。例如，`SEC:0002120882` 对应 `identifier=0002120882, identifier_type=cik, market=US`，`DART:00164779` 对应 `identifier=00164779, identifier_type=dart_corp_code, market=KR`。
+
+> 期权工具覆盖美股，需要 Max 套餐。
 
 > 完整使用指南和详细示例，请查看 [知识指南](../knowledge/guide.md)。
 

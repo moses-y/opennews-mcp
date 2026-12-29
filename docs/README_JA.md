@@ -340,6 +340,7 @@ opennews-mcp という MCP サーバーをレビューしてインストール�
 | 「BTC 関連ニュース」 | 通貨でフィルタ |
 | 「Bloomberg の記事」 | ソースでフィルタ |
 | 「マーケット異常シグナル」 | エンジンタイプでフィルタ（market） |
+| 「NVDA のオプション異常取引」 | 異常な契約とスイープを検索 |
 | 「AI スコア 80 以上の重要ニュース」 | 高スコアフィルタ |
 | 「強気シグナル」 | トレーディングシグナルでフィルタ（long） |
 | 「リアルタイムニュースを購読」 | WebSocket リアルタイム更新 |
@@ -371,9 +372,17 @@ opennews-mcp という MCP サーバーをレビューしてインストール�
 | | `get_institution_stock_holdings` | 1つの manager の遅延 SEC Form 13F 株式保有開示を照会 |
 | | `get_crypto_holdings` | 機関またはアドレスのウォレット可視オンチェーン保有証拠を照会 |
 | | `get_crypto_holding_changes` | 隣接スナップショット間のオンチェーン保有変化を照会 |
+| オプション | `get_unusual_option_contracts` | 米国株オプションの異常取引：出来高/建玉、プレミアム、IV 変化 |
+| | `get_option_flow_alerts` | 大口オプション取引とスイープ（銘柄別または市場全体） |
+| | `get_option_volatility` | インプライド・ボラティリティ：現在値、IV Rank、期間構造、履歴 |
+| | `get_option_skew` | 指定満期のリスクリバーサル・スキュー履歴（10 または 25 デルタ） |
+| | `get_option_summary` | 日次のコール/プット出来高、建玉、プレミアム、30 日平均比 |
+| | `get_option_oi_change` | 建玉の増加または減少が最大の契約 |
 | リアルタイム | `subscribe_latest_news` | WebSocket ライブフィード、通貨・エンジンタイプフィルタ対応 |
 
 複数市場または同名企業では、まず `ambiguity_candidates[]` を確認し、正確な selector を1つだけ指定して再試行してください。MCP ツールは `canonical_issuer_id`、`ticker`、`cik`、`krx_stock_code`、`dart_corp_code`、または `identifier` + `identifier_type` + `market` を受け付けます。Raw HTTP 呼び出しでは汎用の `identifier` 形式を使ってください。例: `SEC:0002120882` は `identifier=0002120882, identifier_type=cik, market=US`、`DART:00164779` は `identifier=00164779, identifier_type=dart_corp_code, market=KR` に対応します。
+
+> オプションツールは米国株が対象で、Max プランが必要です。
 
 > 詳細な使用ガイドとサンプルについては、[ナレッジガイド](../knowledge/guide.md) をご覧ください。
 

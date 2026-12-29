@@ -544,6 +544,10 @@ class NewsAPIClient:
         )
         return resp.json()
 
+    async def query_options(self, endpoint: str, body: dict[str, Any]) -> dict:
+        """POST /open/options/{endpoint} — query US equity options data."""
+        resp = await self._request("POST", f"{self.base_url}/open/options/{endpoint}", json=body)
+        return resp.json()
 
 
 class NewsWSClient:

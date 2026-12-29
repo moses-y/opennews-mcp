@@ -340,6 +340,7 @@ After connecting, just tell your AI assistant:
 | "BTC related news" | Filter by coin |
 | "Bloomberg articles" | Filter by source |
 | "Market anomaly signals" | Filter by engine type (market) |
+| "Unusual NVDA options activity" | Find unusual option contracts and sweeps |
 | "Important news with AI score above 80" | High score filtering |
 | "Bullish signals" | Filter by trading signal (long) |
 | "Subscribe to real-time news" | WebSocket live updates |
@@ -371,7 +372,15 @@ After connecting, just tell your AI assistant:
 | | `get_institution_stock_holdings` | Query one manager's delayed SEC Form 13F stock holding disclosures |
 | | `get_crypto_holdings` | Query wallet-visible on-chain holdings evidence for an institution or address |
 | | `get_crypto_holding_changes` | Query adjacent-snapshot on-chain holdings changes |
+| Options | `get_unusual_option_contracts` | US options unusual activity: high volume vs. open interest, premium, IV change |
+| | `get_option_flow_alerts` | Large-premium option trades and sweeps, by ticker or market-wide |
+| | `get_option_volatility` | Implied volatility: current level, IV rank, term structure, history |
+| | `get_option_skew` | Risk-reversal skew history for one expiry (10 or 25 delta) |
+| | `get_option_summary` | Daily call/put volume, open interest, premium, volume vs. 30-day average |
+| | `get_option_oi_change` | Contracts with the largest open interest increase or decrease |
 | Real-time | `subscribe_latest_news` | WebSocket live feed with coin & engine type filters |
+
+> Options tools cover US equities and require a Max plan.
 
 > For a comprehensive usage guide with detailed examples, see [Knowledge Guide](./knowledge/guide.md).
 

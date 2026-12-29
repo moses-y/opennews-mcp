@@ -55,6 +55,9 @@ aster — new token listing announcements.
 - MARKET (8 sources): price_change, funding_rate, funding_diff, liquidation, oi_change, \
 smart_money, stock_deviation, option_flow — quantitative market signals.
 
+US equity options tools (Max plan) cover unusual contracts, large trades and sweeps, implied \
+volatility, skew, daily volume, and open interest changes.
+
 All articles are AI-analyzed with impact score (0-100), trading signal (long/short/neutral), \
 and bilingual summaries (EN/ZH).
 """

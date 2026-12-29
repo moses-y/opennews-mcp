@@ -340,6 +340,7 @@ opennews-mcp MCP 서버를 검토하고 설치해주세요. 프로젝트는 로�
 | "BTC 관련 뉴스" | 코인으로 필터 |
 | "Bloomberg 기사" | 소스로 필터 |
 | "시장 이상 시그널" | 엔진 유형으로 필터 (market) |
+| "NVDA 옵션 이상 거래" | 이상 계약과 스윕 조회 |
 | "AI 점수 80 이상 중요 뉴스" | 고점수 필터 |
 | "강세 시그널" | 트레이딩 시그널로 필터 (long) |
 | "실시간 뉴스 구독" | WebSocket 실시간 업데이트 |
@@ -371,9 +372,17 @@ opennews-mcp MCP 서버를 검토하고 설치해주세요. 프로젝트는 로�
 | | `get_institution_stock_holdings` | 한 manager의 지연된 SEC Form 13F 주식 보유 공시 조회 |
 | | `get_crypto_holdings` | 기관 또는 주소의 지갑 기준 온체인 보유 증거 조회 |
 | | `get_crypto_holding_changes` | 인접 스냅샷 사이의 온체인 보유 변화 조회 |
+| 옵션 | `get_unusual_option_contracts` | 미국 주식 옵션 이상 거래: 거래량/미결제약정, 프리미엄, IV 변화 |
+| | `get_option_flow_alerts` | 대규모 옵션 거래와 스윕 (종목별 또는 시장 전체) |
+| | `get_option_volatility` | 내재 변동성: 현재 값, IV Rank, 기간 구조, 이력 |
+| | `get_option_skew` | 지정 만기의 리스크 리버설 스큐 이력 (10 또는 25 델타) |
+| | `get_option_summary` | 일별 콜/풋 거래량, 미결제약정, 프리미엄, 30일 평균 대비 배수 |
+| | `get_option_oi_change` | 미결제약정이 가장 많이 증가 또는 감소한 계약 |
 | 실시간 | `subscribe_latest_news` | WebSocket 라이브 피드, 코인 및 엔진 유형 필터 지원 |
 
 여러 시장에 걸친 issuer나 동명이 회사의 경우 먼저 `ambiguity_candidates[]`를 확인한 뒤, 정확한 selector 하나만 지정해 다시 호출하세요. MCP 도구는 `canonical_issuer_id`, `ticker`, `cik`, `krx_stock_code`, `dart_corp_code` 또는 `identifier` + `identifier_type` + `market`을 받습니다. Raw HTTP 호출자는 범용 `identifier` 형식을 사용해야 합니다. 예: `SEC:0002120882`는 `identifier=0002120882, identifier_type=cik, market=US`, `DART:00164779`는 `identifier=00164779, identifier_type=dart_corp_code, market=KR`에 해당합니다.
+
+> 옵션 도구는 미국 주식을 대상으로 하며 Max 플랜이 필요합니다.
 
 > 자세한 사용 가이드와 예제는 [지식 가이드](../knowledge/guide.md)를 참조하세요.
 

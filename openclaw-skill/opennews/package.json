@@ -1,7 +1,7 @@
 {
   "name": "opennews",
   "version": "0.1.2",
-  "description": "220+ real-time crypto & financial news sources across 4 categories (News, Listing, Meme, Market) with AI ratings, trading signals, and bilingual summaries via the OpenNews 6551 API",
+  "description": "220+ real-time crypto & financial news sources across 4 categories (News, Listing, Meme, Market) and US equity options data, with AI ratings, trading signals, and bilingual summaries via the OpenNews 6551 API",
   "author": "6551Team",
   "license": "MIT",
   "homepage": "https://github.com/6551Team/opennews-mcp",
