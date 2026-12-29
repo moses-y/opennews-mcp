@@ -33,7 +33,7 @@ Premium financial & crypto media, government agencies, social platforms:
 | Financial Times | Financial Times — premium business news |
 | Interfax | Interfax — Russian news agency |
 | Medium | Medium blog posts |
-| MS NOW | Morgan Stanley NOW — institutional research |
+| MS NOW | MS NOW (formerly MSNBC) — US cable news |
 | Politico | Politico — US & EU political news |
 | PR Newswire | PR Newswire — press releases |
 | GlobeNewswire | GlobeNewswire — press releases |

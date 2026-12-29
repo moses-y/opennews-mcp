@@ -15,7 +15,7 @@ async def get_news_sources(ctx: Context) -> dict:
     NEWS (55 sources): Bloomberg, Reuters, Financial Times, CNBC, CNN, BBC, Fox Business,
       CoinDesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, A16Z, TechCrunch,
       Wired, Politico, Business Insider, Twitter/X, Telegram, Weibo, Truth Social,
-      U.S. Treasury, ECB, TASS, Handelsblatt, Welt, Ambrey, Morgan Stanley (MS NOW),
+      U.S. Treasury, ECB, TASS, Handelsblatt, Welt, Ambrey, MS NOW,
       PR Newswire, GlobeNewswire, Business Wire, Coinbase, and more. Useful for crypto, U.S. equities, macro,
       semiconductors, AI infrastructure, supply chains, commodities, rates, policy,
       and market-moving social/news signals.

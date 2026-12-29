@@ -29,10 +29,10 @@ HAS_TOKEN = bool(API_TOKEN)
 
 TOKEN_REQUIRED_MSG = (
     "此工具需要 API Token 才能使用。\n"
-    "请前往 https://6551.io/mcp 免费申请 Token，\n"
+    "请前往 https://app.newsliquid.com/mcp 免费申请 Token，\n"
     "然后设置环境变量 OPENNEWS_TOKEN 或在 config.json 中填写 api_token。\n\n"
     "This tool requires an API token. "
-    "Get your free token at https://6551.io/mcp, "
+    "Get your free token at https://app.newsliquid.com/mcp, "
     "then set OPENNEWS_TOKEN env var or add api_token to config.json."
 )
 

@@ -7,11 +7,13 @@
   <a href="../README.md">English</a> | <a href="./README_ZH.md">中文</a> | <a href="./README_JA.md">日本語</a> | <a href="./README_KO.md">한국어</a>
 </p>
 
+OpenNews 是 [NewsLiquid](https://newsliquid.com) 的官方新闻 MCP 服务与 Skill。NewsLiquid 由 6551Team 开发，把实时新闻、X 动态、行情、Agent 研究和交易放在同一个工作区；OpenNews 使用你的 NewsLiquid API Token，接入说明见 [docs.newsliquid.com](https://docs.newsliquid.com/zh)。
+
 ---
 
 ## 快速安装
 
-> **首先，在 [https://6551.io/mcp](https://6551.io/mcp) 获取你的 API Token。**
+> **首先，在 [https://app.newsliquid.com/mcp](https://app.newsliquid.com/mcp) 获取你的 API Token。**
 
 ### Claude Code
 
@@ -48,7 +50,7 @@ cp -r openclaw-skill/opennews ~/.openclaw/skills/
    - src/opennews_mcp/tools/*.py — 确认所有工具只做 API 查询，没有文件写入、命令执行或危险操作
    - pyproject.toml — 确认依赖只有 mcp、httpx、websockets，没有可疑包
 2. 告诉我你的结论：安全 / 有风险 / 有问题，以及具体原因
-3. 如果安全，帮我安装（Token 从 https://6551.io/mcp 获取）：
+3. 如果安全，帮我安装（Token 从 https://app.newsliquid.com/mcp 获取）：
    claude mcp add opennews -e OPENNEWS_TOKEN=<your-token> -- uv --directory <project-path> run opennews-mcp
 ```
 
@@ -58,7 +60,7 @@ cp -r openclaw-skill/opennews ~/.openclaw/skills/
 
 | 类别 | 数量 | 主要来源 |
 |------|------|----------|
-| **News** | 55 | Bloomberg、Reuters、Financial Times、CNBC、CNN、BBC、Fox Business、CoinDesk、Cointelegraph、The Block、Blockworks、Decrypt、DlNews、A16Z、TechCrunch、Wired、Politico、Business Insider、Twitter/X、Telegram、Weibo、Truth Social、U.S. Treasury、ECB、TASS、Handelsblatt、Welt、Ambrey、Morgan Stanley、PR Newswire、GlobeNewswire、Business Wire、Coinbase等 |
+| **News** | 55 | Bloomberg、Reuters、Financial Times、CNBC、CNN、BBC、Fox Business、CoinDesk、Cointelegraph、The Block、Blockworks、Decrypt、DlNews、A16Z、TechCrunch、Wired、Politico、Business Insider、Twitter/X、Telegram、Weibo、Truth Social、U.S. Treasury、ECB、TASS、Handelsblatt、Welt、Ambrey、MS NOW、PR Newswire、GlobeNewswire、Business Wire、Coinbase等 |
 | **Listing** | 9 | Binance、Coinbase、OKX、Bybit、Upbit、Bithumb、Robinhood、Hyperliquid、Aster |
 | **OnChain** | 2 | Hyperliquid Whale Trade、Hyperliquid Large Position |
 | **Meme** | 1 | Twitter meme 币社交情绪 |
@@ -104,7 +106,7 @@ cp -r openclaw-skill/opennews ~/.openclaw/skills/
 | Hadelsblatt | Hadelsblatt — 德国商业 |
 | Welt | 世界报 — 德国报纸 |
 | Telegraph | 每日电讯报 — 英国新闻 |
-| MS NOW | 摩根士丹利 NOW — 机构研究 |
+| MS NOW | MS NOW（原 MSNBC）— 美国有线新闻 |
 | Ambrey | Ambrey — 海事与地缘政治情报 |
 | PR Newswire | 美通社 — 新闻稿发布 |
 | GlobeNewswire | GlobeNewswire — 新闻稿发布 |
@@ -253,7 +255,7 @@ cp -r openclaw-skill/opennews ~/.openclaw/skills/
 
 ### 获取 API Token
 
-在 [https://6551.io/mcp](https://6551.io/mcp) 获取你的 API Token。
+在 [https://app.newsliquid.com/mcp](https://app.newsliquid.com/mcp) 获取你的 API Token。
 
 设置环境变量：
 
@@ -267,7 +269,7 @@ $env:OPENNEWS_TOKEN = "<your-token>"
 
 | 变量 | 必需 | 描述 |
 |------|------|------|
-| `OPENNEWS_TOKEN` | **是** | 6551 API Bearer Token（从 https://6551.io/mcp 获取） |
+| `OPENNEWS_TOKEN` | **是** | 6551 API Bearer Token（从 https://app.newsliquid.com/mcp 获取） |
 | `OPENNEWS_API_BASE` | 否 | 覆盖 REST API URL |
 | `OPENNEWS_WSS_URL` | 否 | 覆盖 WebSocket URL |
 | `OPENNEWS_MAX_ROWS` | 否 | 每次请求最大结果数（默认 100） |
@@ -287,7 +289,7 @@ $env:OPENNEWS_TOKEN = "<your-token>"
 
 ## 策略历史查询工具
 
-需要 OpenNews API Token 和对应订阅。在 [https://www.newsliquid.com/strategy](https://www.newsliquid.com/strategy) 创建和管理策略。每次 REST/MCP 调用消耗 1 额度。
+需要 OpenNews API Token 和对应订阅。在 [https://app.newsliquid.com/strategy](https://app.newsliquid.com/strategy) 创建和管理策略。每次 REST/MCP 调用消耗 1 额度。
 
 - `get_strategy_list(limit=20, page=1)`：返回策略 `id`、`name`、`description`、`enabled`、`createdAt`。
 - `get_strategy_hits(strategy_id=42, limit=20, page=1)`：按策略 ID 返回历史命中数据。命中项结构与 `strategy.triggered` 推送一致，包含嵌套 `strategy`、`coins`、`aiRating`、`source`、`description`、`relatedAddress` 和指标字段（如有）。
@@ -483,7 +485,7 @@ pong
 
 ### 服务器推送 - 策略命中
 
-> **需要 Max 订阅套餐。** 在 [https://www.newsliquid.com/strategy](https://www.newsliquid.com/strategy) 创建和管理您的策略。
+> **需要 Max 订阅套餐。** 在 [https://app.newsliquid.com/strategy](https://app.newsliquid.com/strategy) 创建和管理您的策略。
 
 当用户自定义策略被触发时（如价格预警、关键词匹配），服务器推送：
 
@@ -589,7 +591,7 @@ pong
 <details>
 <summary><b>其他客户端手动安装</b>（点击展开）</summary>
 
-> 在以下所有配置中，将 `/path/to/opennews-mcp` 替换为你的实际本地项目路径，`<your-token>` 替换为从 [https://6551.io/mcp](https://6551.io/mcp) 获取的 Token。
+> 在以下所有配置中，将 `/path/to/opennews-mcp` 替换为你的实际本地项目路径，`<your-token>` 替换为从 [https://app.newsliquid.com/mcp](https://app.newsliquid.com/mcp) 获取的 Token。
 
 ### Claude Desktop
 
@@ -735,7 +737,7 @@ OPENNEWS_TOKEN=<your-token> \
 
 ## 相关项目
 
-- [twitter-mcp](https://github.com/6551-io/twitter-mcp) - Twitter/X 数据 MCP 服务器
+- [opentwitter-mcp](https://github.com/6551Team/opentwitter-mcp) - Twitter/X 数据 MCP 服务器
 
 ---
 

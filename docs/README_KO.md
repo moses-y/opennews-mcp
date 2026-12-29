@@ -7,11 +7,13 @@
   <a href="../README.md">English</a> | <a href="./README_ZH.md">中文</a> | <a href="./README_JA.md">日本語</a> | <a href="./README_KO.md">한국어</a>
 </p>
 
+OpenNews는 6551Team이 개발한 [NewsLiquid](https://newsliquid.com)의 공식 뉴스 MCP 서버이자 Skill이며, NewsLiquid는 실시간 뉴스, X 활동, 시세, Agent 리서치, 트레이딩을 한곳에 모은 워크스페이스입니다. NewsLiquid API Token으로 사용하며, 연동 안내는 [docs.newsliquid.com](https://docs.newsliquid.com)에서 볼 수 있습니다.
+
 ---
 
 ## 빠른 설치
 
-> **먼저 [https://6551.io/mcp](https://6551.io/mcp)에서 API Token을 받으세요.**
+> **먼저 [https://app.newsliquid.com/mcp](https://app.newsliquid.com/mcp)에서 API Token을 받으세요.**
 
 ### Claude Code
 
@@ -48,7 +50,7 @@ opennews-mcp MCP 서버를 검토하고 설치해주세요. 프로젝트는 로�
    - src/opennews_mcp/tools/*.py — 모든 도구가 API 쿼리만 수행하고, 파일 쓰기, 명령 실행 또는 기타 위험한 작업이 없는지 확인
    - pyproject.toml — 의존성이 mcp, httpx, websockets만 있고, 의심스러운 패키지가 없는지 확인
 2. 검토 결론을 알려주세요: 안전 / 위험 / 문제 있음, 구체적인 이유와 함께
-3. 안전하다면 설치 실행 (Token은 https://6551.io/mcp에서 받기):
+3. 안전하다면 설치 실행 (Token은 https://app.newsliquid.com/mcp에서 받기):
    claude mcp add opennews -e OPENNEWS_TOKEN=<your-token> -- uv --directory <project-path> run opennews-mcp
 ```
 
@@ -58,7 +60,7 @@ opennews-mcp MCP 서버를 검토하고 설치해주세요. 프로젝트는 로�
 
 | 카테고리 | 수량 | 주요 소스 |
 |---------|------|----------|
-| **News** | 55 | Bloomberg, Reuters, Financial Times, CNBC, CNN, BBC, Fox Business, CoinDesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, A16Z, TechCrunch, Wired, Politico, Business Insider, Twitter/X, Telegram, Weibo, Truth Social, U.S. Treasury, ECB, TASS, Handelsblatt, Welt, Ambrey, Morgan Stanley, PR Newswire, GlobeNewswire, Business Wire, Coinbase 등 |
+| **News** | 55 | Bloomberg, Reuters, Financial Times, CNBC, CNN, BBC, Fox Business, CoinDesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, A16Z, TechCrunch, Wired, Politico, Business Insider, Twitter/X, Telegram, Weibo, Truth Social, U.S. Treasury, ECB, TASS, Handelsblatt, Welt, Ambrey, MS NOW, PR Newswire, GlobeNewswire, Business Wire, Coinbase 등 |
 | **Listing** | 9 | Binance, Coinbase, OKX, Bybit, Upbit, Bithumb, Robinhood, Hyperliquid, Aster |
 | **OnChain** | 2 | Hyperliquid Whale Trade, Hyperliquid Large Position |
 | **Meme** | 1 | Twitter 밈코인 소셜 센티먼트 |
@@ -104,7 +106,7 @@ opennews-mcp MCP 서버를 검토하고 설치해주세요. 프로젝트는 로�
 | Hadelsblatt | Hadelsblatt — 독일 비즈니스 |
 | Welt | Welt — 독일 신문 |
 | Telegraph | 텔레그래프 — 영국 뉴스 |
-| MS NOW | 모건 스탠리 NOW — 기관 리서치 |
+| MS NOW | MS NOW (구 MSNBC) — 미국 케이블 뉴스 |
 | Ambrey | Ambrey — 해양 및 지정학 인텔리전스 |
 | PR Newswire | PR Newswire — 보도자료 |
 | GlobeNewswire | GlobeNewswire — 보도자료 |
@@ -253,7 +255,7 @@ opennews-mcp MCP 서버를 검토하고 설치해주세요. 프로젝트는 로�
 
 ### API Token 받기
 
-[https://6551.io/mcp](https://6551.io/mcp)에서 API Token을 받으세요.
+[https://app.newsliquid.com/mcp](https://app.newsliquid.com/mcp)에서 API Token을 받으세요.
 
 환경 변수 설정:
 
@@ -267,7 +269,7 @@ $env:OPENNEWS_TOKEN = "<your-token>"
 
 | 변수 | 필수 | 설명 |
 |------|------|------|
-| `OPENNEWS_TOKEN` | **예** | 6551 API Bearer 토큰 (https://6551.io/mcp에서 받기) |
+| `OPENNEWS_TOKEN` | **예** | 6551 API Bearer 토큰 (https://app.newsliquid.com/mcp에서 받기) |
 | `OPENNEWS_API_BASE` | 아니오 | REST API URL 재정의 |
 | `OPENNEWS_WSS_URL` | 아니오 | WebSocket URL 재정의 |
 | `OPENNEWS_MAX_ROWS` | 아니오 | 요청당 최대 결과 수 (기본: 100) |
@@ -287,7 +289,7 @@ $env:OPENNEWS_TOKEN = "<your-token>"
 
 ## 전략 이력 도구
 
-OpenNews API Token과 대상 구독이 필요합니다. [https://www.newsliquid.com/strategy](https://www.newsliquid.com/strategy)에서 전략을 생성하고 관리하세요. 각 REST/MCP 호출은 1 quota를 사용합니다.
+OpenNews API Token과 대상 구독이 필요합니다. [https://app.newsliquid.com/strategy](https://app.newsliquid.com/strategy)에서 전략을 생성하고 관리하세요. 각 REST/MCP 호출은 1 quota를 사용합니다.
 
 - `get_strategy_list(limit=20, page=1)`: `id`, `name`, `description`, `enabled`, `createdAt`을 반환합니다.
 - `get_strategy_hits(strategy_id=42, limit=20, page=1)`: 전략 ID의 과거 트리거 이력을 반환합니다. 각 항목은 `strategy.triggered`와 같은 news-like payload이며 `strategy`, `coins`, `aiRating`, `source`, `description`, `relatedAddress`, metrics를 포함할 수 있습니다.
@@ -483,7 +485,7 @@ AI 분석이 있는 뉴스 (구독한 경우):
 
 ### 서버 푸시 - 전략 트리거
 
-> **Max 구독이 필요합니다.** [https://www.newsliquid.com/strategy](https://www.newsliquid.com/strategy)에서 전략을 생성하고 관리하세요.
+> **Max 구독이 필요합니다.** [https://app.newsliquid.com/strategy](https://app.newsliquid.com/strategy)에서 전략을 생성하고 관리하세요.
 
 사용자 정의 전략이 트리거되면(예: 가격 알림, 키워드 매칭) 서버가 푸시합니다:
 
@@ -589,7 +591,7 @@ AI 분석이 있는 뉴스 (구독한 경우):
 <details>
 <summary><b>기타 클라이언트 — 수동 설치</b> (클릭하여 펼치기)</summary>
 
-> 아래 모든 설정에서 `/path/to/opennews-mcp`를 로컬의 실제 프로젝트 경로로, `<your-token>`을 [https://6551.io/mcp](https://6551.io/mcp)에서 받은 Token으로 교체하세요.
+> 아래 모든 설정에서 `/path/to/opennews-mcp`를 로컬의 실제 프로젝트 경로로, `<your-token>`을 [https://app.newsliquid.com/mcp](https://app.newsliquid.com/mcp)에서 받은 Token으로 교체하세요.
 
 ### Claude Desktop
 
@@ -735,7 +737,7 @@ OPENNEWS_TOKEN=<your-token> \
 
 ## 관련 프로젝트
 
-- [twitter-mcp](https://github.com/6551-io/twitter-mcp) - Twitter/X 데이터 MCP 서버
+- [opentwitter-mcp](https://github.com/6551Team/opentwitter-mcp) - Twitter/X 데이터 MCP 서버
 
 ---
 

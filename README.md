@@ -7,11 +7,13 @@
   <a href="./README.md">English</a> | <a href="./docs/README_ZH.md">中文</a> | <a href="./docs/README_JA.md">日本語</a> | <a href="./docs/README_KO.md">한국어</a>
 </p>
 
+OpenNews is the official news MCP server and Skill of [NewsLiquid](https://newsliquid.com), the workspace built by 6551Team for live news, X activity, markets, Agent research, and trading. It works with your NewsLiquid API token; setup guides are at [docs.newsliquid.com](https://docs.newsliquid.com).
+
 ---
 
 ## Quick Install
 
-> **First, get your API Token at [https://6551.io/mcp](https://6551.io/mcp).**
+> **First, get your API Token at [https://app.newsliquid.com/mcp](https://app.newsliquid.com/mcp).**
 
 ### Claude Code
 
@@ -48,7 +50,7 @@ Steps:
    - src/opennews_mcp/tools/*.py — Confirm all tools only do API queries, no file writes, command execution, or dangerous operations
    - pyproject.toml — Confirm dependencies are only mcp, httpx, websockets, no suspicious packages
 2. Tell me your conclusion: Safe / Risky / Problematic, and the specific reasons
-3. If safe, help me install (Token from https://6551.io/mcp):
+3. If safe, help me install (Token from https://app.newsliquid.com/mcp):
    claude mcp add opennews -e OPENNEWS_TOKEN=<your-token> -- uv --directory <project-path> run opennews-mcp
 ```
 
@@ -58,7 +60,7 @@ Steps:
 
 | Category | Count | Key Sources |
 |----------|-------|-------------|
-| **News** | 55 | Bloomberg, Reuters, Financial Times, CNBC, CNN, BBC, Fox Business, CoinDesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, A16Z, TechCrunch, Wired, Politico, Business Insider, Twitter/X, Telegram, Weibo, Truth Social, U.S. Treasury, ECB, TASS, Handelsblatt, Welt, Ambrey, Morgan Stanley, PR Newswire, GlobeNewswire, Business Wire, Coinbase, and more |
+| **News** | 55 | Bloomberg, Reuters, Financial Times, CNBC, CNN, BBC, Fox Business, CoinDesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, A16Z, TechCrunch, Wired, Politico, Business Insider, Twitter/X, Telegram, Weibo, Truth Social, U.S. Treasury, ECB, TASS, Handelsblatt, Welt, Ambrey, MS NOW, PR Newswire, GlobeNewswire, Business Wire, Coinbase, and more |
 | **Listing** | 9 | Binance, Coinbase, OKX, Bybit, Upbit, Bithumb, Robinhood, Hyperliquid, Aster |
 | **OnChain** | 2 | Hyperliquid Whale Trade, Hyperliquid Large Position |
 | **Meme** | 1 | Twitter meme coin social sentiment |
@@ -104,7 +106,7 @@ All articles are **AI-analyzed** with impact score (0-100), trading signal (long
 | Hadelsblatt | Hadelsblatt — German business |
 | Welt | Welt — German newspaper |
 | Telegraph | The Telegraph — UK news |
-| MS NOW | Morgan Stanley NOW — institutional research |
+| MS NOW | MS NOW (formerly MSNBC) — US cable news |
 | Ambrey | Ambrey — maritime & geopolitical intelligence |
 | PR Newswire | PR Newswire — press releases |
 | GlobeNewswire | GlobeNewswire — press releases |
@@ -251,7 +253,7 @@ After connecting, just tell your AI assistant:
 
 ### Get API Token
 
-Get your API Token at [https://6551.io/mcp](https://6551.io/mcp).
+Get your API Token at [https://app.newsliquid.com/mcp](https://app.newsliquid.com/mcp).
 
 Set environment variable:
 
@@ -265,7 +267,7 @@ $env:OPENNEWS_TOKEN = "<your-token>"
 
 | Variable | Required | Description |
 |----------|----------|-------------|
-| `OPENNEWS_TOKEN` | **Yes** | 6551 API Bearer Token (from https://6551.io/mcp) |
+| `OPENNEWS_TOKEN` | **Yes** | 6551 API Bearer Token (from https://app.newsliquid.com/mcp) |
 | `OPENNEWS_API_BASE` | No | Override REST API URL |
 | `OPENNEWS_WSS_URL` | No | Override WebSocket URL |
 | `OPENNEWS_MAX_ROWS` | No | Max results per request (default 100) |
@@ -285,7 +287,7 @@ Also supports `config.json` in project root (env vars take precedence):
 
 ## Strategy History Tools
 
-Requires an OpenNews API token and an eligible subscription. Create and manage strategies at [https://www.newsliquid.com/strategy](https://www.newsliquid.com/strategy). Each REST/MCP call consumes 1 quota.
+Requires an OpenNews API token and an eligible subscription. Create and manage strategies at [https://app.newsliquid.com/strategy](https://app.newsliquid.com/strategy). Each REST/MCP call consumes 1 quota.
 
 - `get_strategy_list(limit=20, page=1)`: returns strategy `id`, `name`, `description`, `enabled`, and `createdAt`.
 - `get_strategy_hits(strategy_id=42, limit=20, page=1)`: returns historical triggered events for that strategy. Hit items use the same news-like payload shape as `strategy.triggered`, including nested `strategy`, `coins`, `aiRating`, `source`, `description`, `relatedAddress`, and metric fields when available.
@@ -474,7 +476,7 @@ For news with AI analysis (if subscribed):
 
 ### Server Push - Strategy Triggered
 
-> **Requires Max subscription.** Create and manage your strategies at [https://www.newsliquid.com/strategy](https://www.newsliquid.com/strategy).
+> **Requires Max subscription.** Create and manage your strategies at [https://app.newsliquid.com/strategy](https://app.newsliquid.com/strategy).
 
 When a user-defined strategy is triggered (e.g., price alert, keyword match), the server pushes:
 
@@ -590,7 +592,7 @@ Each article returns:
 <details>
 <summary><b>Manual Installation for Other Clients</b> (click to expand)</summary>
 
-> In all configurations below, replace `/path/to/opennews-mcp` with your actual local project path, and `<your-token>` with your token from [https://6551.io/mcp](https://6551.io/mcp).
+> In all configurations below, replace `/path/to/opennews-mcp` with your actual local project path, and `<your-token>` with your token from [https://app.newsliquid.com/mcp](https://app.newsliquid.com/mcp).
 
 ### Claude Desktop
 
@@ -736,7 +738,7 @@ OPENNEWS_TOKEN=<your-token> \
 
 ## Related Projects
 
-- [twitter-mcp](https://github.com/6551-io/twitter-mcp) - Twitter/X data MCP server
+- [opentwitter-mcp](https://github.com/6551Team/opentwitter-mcp) - Twitter/X data MCP server
 
 ---
 

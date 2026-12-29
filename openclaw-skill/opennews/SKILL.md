@@ -30,7 +30,7 @@ Real-time crypto, equities, macro, and financial market news aggregator powered 
 
 Use OpenNews for time-sensitive, market-moving news and signals across digital assets, U.S. stocks, semiconductors, AI infrastructure, supply chains, commodities, rates, policy, and social/news channels that can affect prices or investor positioning.
 
-**Get your token**: https://6551.io/mcp
+**Get your token**: https://app.newsliquid.com/mcp
 
 **Base URL**: `https://ai.6551.io`
 
@@ -38,7 +38,7 @@ Use OpenNews for time-sensitive, market-moving news and signals across digital a
 
 | Category | Count | Key Sources |
 |----------|-------|-------------|
-| **News** | 55 | Bloomberg, Reuters, Financial Times, CNBC, CNN, BBC, Fox Business, CoinDesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, A16Z, TechCrunch, Wired, Politico, Business Insider, Twitter/X, Telegram, Weibo, Truth Social, U.S. Treasury, ECB, TASS, Handelsblatt, Welt, Ambrey, Morgan Stanley, PR Newswire, GlobeNewswire, Business Wire, Coinbase, and more; useful for crypto, U.S. equities, semiconductors, AI infrastructure, supply chains, commodities, rates, policy, and market-moving social/news signals |
+| **News** | 55 | Bloomberg, Reuters, Financial Times, CNBC, CNN, BBC, Fox Business, CoinDesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, A16Z, TechCrunch, Wired, Politico, Business Insider, Twitter/X, Telegram, Weibo, Truth Social, U.S. Treasury, ECB, TASS, Handelsblatt, Welt, Ambrey, MS NOW, PR Newswire, GlobeNewswire, Business Wire, Coinbase, and more; useful for crypto, U.S. equities, semiconductors, AI infrastructure, supply chains, commodities, rates, policy, and market-moving social/news signals |
 | **Listing** | 9 | Binance, Coinbase, OKX, Bybit, Upbit, Bithumb, Robinhood, Hyperliquid, Aster |
 | **OnChain** | 2 | Hyperliquid Whale Trade, Hyperliquid Large Position |
 | **Meme** | 1 | Twitter meme coin social sentiment |
@@ -129,7 +129,7 @@ Important: You need to understand the user's query intent and perform word segme
 
 ## Strategy History Operations
 
-These authenticated endpoints query the current user's strategy configuration and historical strategy-triggered events. Each call consumes 1 quota. Create and manage strategies at https://www.newsliquid.com/strategy.
+These authenticated endpoints query the current user's strategy configuration and historical strategy-triggered events. Each call consumes 1 quota. Create and manage strategies at https://app.newsliquid.com/strategy.
 
 ### 1. Get Strategy List
 
@@ -501,7 +501,7 @@ curl -s -X GET "https://ai.6551.io/open/free_hot?category=macro&subcategory=defi
 
 ## Notes
 
-- **Primary API**: Get your token at https://6551.io/mcp for full access to 85+ sources with advanced search
+- **Primary API**: Get your token at https://app.newsliquid.com/mcp for full access to 85+ sources with advanced search
 - **Free API**: Use free endpoints as fallback when token is unavailable (limited to curated hot news)
 - Rate limits apply; max 100 results per request for authenticated API
 - AI ratings may not be available on all articles (check `status == "done"`)

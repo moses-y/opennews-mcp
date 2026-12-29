@@ -7,11 +7,13 @@
   <a href="../README.md">English</a> | <a href="./README_ZH.md">中文</a> | <a href="./README_JA.md">日本語</a> | <a href="./README_KO.md">한국어</a>
 </p>
 
+OpenNews は、6551Team が開発する [NewsLiquid](https://newsliquid.com)（リアルタイムニュース、X の動向、マーケット、Agent リサーチ、取引を 1 つにまとめたワークスペース）の公式ニュース MCP サーバー兼 Skill です。NewsLiquid の API Token で利用でき、導入手順は [docs.newsliquid.com](https://docs.newsliquid.com) にあります。
+
 ---
 
 ## クイックインストール
 
-> **まず、[https://6551.io/mcp](https://6551.io/mcp) で API Token を取得してください。**
+> **まず、[https://app.newsliquid.com/mcp](https://app.newsliquid.com/mcp) で API Token を取得してください。**
 
 ### Claude Code
 
@@ -48,7 +50,7 @@ opennews-mcp という MCP サーバーをレビューしてインストール�
    - src/opennews_mcp/tools/*.py — すべてのツールが API クエリのみを実行し、ファイル書き込み、コマンド実行、その他の危険な操作がないことを確認
    - pyproject.toml — 依存関係が mcp、httpx、websockets のみで、不審なパッケージがないことを確認
 2. レビュー結論を教えてください：安全 / リスクあり / 問題あり、具体的な理由とともに
-3. 安全であれば、インストールを実行（Token は https://6551.io/mcp から取得）：
+3. 安全であれば、インストールを実行（Token は https://app.newsliquid.com/mcp から取得）：
    claude mcp add opennews -e OPENNEWS_TOKEN=<your-token> -- uv --directory <project-path> run opennews-mcp
 ```
 
@@ -58,7 +60,7 @@ opennews-mcp という MCP サーバーをレビューしてインストール�
 
 | カテゴリ | 数量 | 主なソース |
 |---------|------|-----------|
-| **News** | 55 | Bloomberg、Reuters、Financial Times、CNBC、CNN、BBC、Fox Business、CoinDesk、Cointelegraph、The Block、Blockworks、Decrypt、DlNews、A16Z、TechCrunch、Wired、Politico、Business Insider、Twitter/X、Telegram、Weibo、Truth Social、U.S. Treasury、ECB、TASS、Handelsblatt、Welt、Ambrey、Morgan Stanley、PR Newswire、GlobeNewswire、Business Wire、Coinbase など |
+| **News** | 55 | Bloomberg、Reuters、Financial Times、CNBC、CNN、BBC、Fox Business、CoinDesk、Cointelegraph、The Block、Blockworks、Decrypt、DlNews、A16Z、TechCrunch、Wired、Politico、Business Insider、Twitter/X、Telegram、Weibo、Truth Social、U.S. Treasury、ECB、TASS、Handelsblatt、Welt、Ambrey、MS NOW、PR Newswire、GlobeNewswire、Business Wire、Coinbase など |
 | **Listing** | 9 | Binance、Coinbase、OKX、Bybit、Upbit、Bithumb、Robinhood、Hyperliquid、Aster |
 | **OnChain** | 2 | Hyperliquid Whale Trade、Hyperliquid Large Position |
 | **Meme** | 1 | Twitter ミームコインソーシャルセンチメント |
@@ -104,7 +106,7 @@ opennews-mcp という MCP サーバーをレビューしてインストール�
 | Hadelsblatt | Hadelsblatt — ドイツビジネス |
 | Welt | Welt — ドイツ新聞 |
 | Telegraph | テレグラフ — 英国ニュース |
-| MS NOW | モルガン・スタンレー NOW — 機関投資家リサーチ |
+| MS NOW | MS NOW（旧 MSNBC）— 米国ケーブルニュース |
 | Ambrey | Ambrey — 海事＆地政学インテリジェンス |
 | PR Newswire | PR Newswire — プレスリリース |
 | GlobeNewswire | GlobeNewswire — プレスリリース |
@@ -253,7 +255,7 @@ opennews-mcp という MCP サーバーをレビューしてインストール�
 
 ### API Token を取得
 
-[https://6551.io/mcp](https://6551.io/mcp) で API Token を取得してください。
+[https://app.newsliquid.com/mcp](https://app.newsliquid.com/mcp) で API Token を取得してください。
 
 環境変数を設定：
 
@@ -267,7 +269,7 @@ $env:OPENNEWS_TOKEN = "<your-token>"
 
 | 変数 | 必須 | 説明 |
 |------|------|------|
-| `OPENNEWS_TOKEN` | **はい** | 6551 API Bearer トークン（https://6551.io/mcp から取得） |
+| `OPENNEWS_TOKEN` | **はい** | 6551 API Bearer トークン（https://app.newsliquid.com/mcp から取得） |
 | `OPENNEWS_API_BASE` | いいえ | REST API URL のオーバーライド |
 | `OPENNEWS_WSS_URL` | いいえ | WebSocket URL のオーバーライド |
 | `OPENNEWS_MAX_ROWS` | いいえ | リクエストあたりの最大結果数（デフォルト: 100） |
@@ -287,7 +289,7 @@ $env:OPENNEWS_TOKEN = "<your-token>"
 
 ## ストラテジー履歴ツール
 
-OpenNews API Token と対象サブスクリプションが必要です。[https://www.newsliquid.com/strategy](https://www.newsliquid.com/strategy) でストラテジーを作成・管理できます。各 REST/MCP 呼び出しは 1 クォータを消費します。
+OpenNews API Token と対象サブスクリプションが必要です。[https://app.newsliquid.com/strategy](https://app.newsliquid.com/strategy) でストラテジーを作成・管理できます。各 REST/MCP 呼び出しは 1 クォータを消費します。
 
 - `get_strategy_list(limit=20, page=1)`: `id`、`name`、`description`、`enabled`、`createdAt` を返します。
 - `get_strategy_hits(strategy_id=42, limit=20, page=1)`: ストラテジー ID の過去トリガー履歴を返します。各項目は `strategy.triggered` と同じ news-like payload で、`strategy`、`coins`、`aiRating`、`source`、`description`、`relatedAddress`、メトリクスを含む場合があります。
@@ -483,7 +485,7 @@ AI 分析付きニュース（購読している場合）：
 
 ### サーバープッシュ - ストラテジートリガー
 
-> **Max サブスクリプションが必要です。** [https://www.newsliquid.com/strategy](https://www.newsliquid.com/strategy) でストラテジーを作成・管理できます。
+> **Max サブスクリプションが必要です。** [https://app.newsliquid.com/strategy](https://app.newsliquid.com/strategy) でストラテジーを作成・管理できます。
 
 ユーザー定義のストラテジーがトリガーされた場合（例：価格アラート、キーワードマッチ）、サーバーがプッシュします：
 
@@ -589,7 +591,7 @@ AI 分析付きニュース（購読している場合）：
 <details>
 <summary><b>その他のクライアント — 手動インストール</b>（クリックで展開）</summary>
 
-> 以下のすべての設定で `/path/to/opennews-mcp` をローカルの実際のプロジェクトパスに、`<your-token>` を [https://6551.io/mcp](https://6551.io/mcp) から取得した Token に置き換えてください。
+> 以下のすべての設定で `/path/to/opennews-mcp` をローカルの実際のプロジェクトパスに、`<your-token>` を [https://app.newsliquid.com/mcp](https://app.newsliquid.com/mcp) から取得した Token に置き換えてください。
 
 ### Claude Desktop
 
@@ -735,7 +737,7 @@ OPENNEWS_TOKEN=<your-token> \
 
 ## 関連プロジェクト
 
-- [twitter-mcp](https://github.com/6551-io/twitter-mcp) - Twitter/X データ MCP サーバー
+- [opentwitter-mcp](https://github.com/6551Team/opentwitter-mcp) - Twitter/X データ MCP サーバー
 
 ---
 
