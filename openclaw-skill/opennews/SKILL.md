@@ -1,6 +1,6 @@
 ---
 name: opennews
-description: "Real-time crypto, equities, macro, and financial market news aggregator — 85+ data sources across 6 categories covering digital assets, U.S. stocks, semiconductors, AI infrastructure, supply chains, commodities, rates, policy, and market-moving social/news signals. Sources include Bloomberg, Reuters, FT, CNBC, CoinDesk, Twitter/X, Binance, Coinbase, OKX, Hyperliquid whale trades, price/funding/liquidation alerts, and 12 AI prediction signals. AI-analyzed with impact score, trading signals, and bilingual summaries. **Free tools available without token**."
+description: "Real-time crypto, equities, macro, and financial market news aggregator — 220+ data sources across 4 categories covering digital assets, U.S. stocks, semiconductors, AI infrastructure, supply chains, commodities, rates, policy, and market-moving social/news signals. Sources include Bloomberg, Reuters, FT, CNBC, CoinDesk, Twitter/X, Binance, Coinbase, OKX, price/funding/liquidation/smart money alerts, and US options flow. AI-analyzed with impact score, trading signals, and bilingual summaries. **Free tools available without token**."
 
 user-invocable: true
 metadata:
@@ -21,12 +21,12 @@ metadata:
       - darwin
       - linux
       - win32
-  version: 1.0.7
+  version: 1.0.8
 ---
 
 # OpenNews Financial Market News Skill
 
-Real-time crypto, equities, macro, and financial market news aggregator powered by 6551.io — **85+ data sources** across 6 engine categories, all AI-analyzed with impact scores, trading signals, and bilingual summaries.
+Real-time crypto, equities, macro, and financial market news aggregator powered by 6551.io — **220+ data sources** across 4 engine categories, all AI-analyzed with impact scores, trading signals, and bilingual summaries.
 
 Use OpenNews for time-sensitive, market-moving news and signals across digital assets, U.S. stocks, semiconductors, AI infrastructure, supply chains, commodities, rates, policy, and social/news channels that can affect prices or investor positioning.
 
@@ -34,16 +34,21 @@ Use OpenNews for time-sensitive, market-moving news and signals across digital a
 
 **Base URL**: `https://ai.6551.io`
 
-## Data Sources — 85+ Sources Across 6 Categories
+## Data Sources — 220+ Sources Across 4 Categories
 
 | Category | Count | Key Sources |
 |----------|-------|-------------|
-| **News** | 55 | Bloomberg, Reuters, Financial Times, CNBC, CNN, BBC, Fox Business, CoinDesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, A16Z, TechCrunch, Wired, Politico, Business Insider, Twitter/X, Telegram, Weibo, Truth Social, U.S. Treasury, ECB, TASS, Handelsblatt, Welt, Ambrey, MS NOW, PR Newswire, GlobeNewswire, Business Wire, Coinbase, and more; useful for crypto, U.S. equities, semiconductors, AI infrastructure, supply chains, commodities, rates, policy, and market-moving social/news signals |
-| **Listing** | 9 | Binance, Coinbase, OKX, Bybit, Upbit, Bithumb, Robinhood, Hyperliquid, Aster |
-| **OnChain** | 2 | Hyperliquid Whale Trade, Hyperliquid Large Position |
+| **News** | 208 | Bloomberg, Reuters, FT, DJ (Dow Jones / WSJ), AP, AFP, CNBC, CNN, BBC, NYT, WaPo, Nikkei, Xinhua, jin10, CLS, Coindesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, Twitter, X-Watch, Telegram, Weibo, Truth Social, The White House, Treasury, Federal Reserve, SEC Website, SEC Filing, ECB, PBoC, PRNewswire, GlobeNewswire, Business Wire, Nvidia, TSMC, OpenAI, Anthropic, and more |
+| **Listing** | 9 | binance, coinbase, okx, bybit, upbit, bithumb, robinhood, hyperliquid, aster |
 | **Meme** | 1 | Twitter meme coin social sentiment |
-| **Market** | 6 | Price Change, Funding Rate, Funding Rate Difference, Large Liquidation, Market Trends, OI Change |
-| **Prediction** | 12 | CORRELATION_LOGICAL, SMART_MONEY_TRADE, PRICE_SPIKE, CLUSTER_ENTRY, WHALE_POSITION, NEW_WALLET_TRADE, INSIDER_PATTERN, CORRELATION_NARRATIVE, CORRELATION_HEDGE, CORRELATION_ENTITY_GEO, CORRELATION_CAUSAL, SETTLEMENT_ARBITRAGE |
+| **Market** | 8 | price_change, funding_rate, funding_diff, liquidation, oi_change, smart_money, stock_deviation, option_flow |
+
+<details>
+<summary>All news source codes</summary>
+
+`6551News`, `6551Tradfi`, `GlobeNewswire`, `6551OnChain`, `tradfinews`, `apewirenews`, `GitHub`, `BWEnews`, `Bloomberg`, `Reuters`, `jin10`, `A16Z`, `AGGRNEWS`, `Velo`, `BBC`, `Binance`, `Blockworks`, `Business Insider`, `Chainwire`, `CNBC`, `CNN`, `Coindesk`, `Cointelegraph`, `Crypto Narratives`, `Decrypt`, `DJ`, `DlNews`, `FT`, `Interfax`, `Medium`, `Miami Herald`, `MS NOW`, `Politico`, `PRNewswire`, `Techcrunch`, `Techinasia`, `Telegram`, `Telegraph`, `The Big Whale`, `The Block`, `The Verge`, `Token Relations`, `Treasury`, `Truth Social`, `Twitter`, `Twitter Profile`, `USTR`, `Weibo`, `Wired`, `Coinbase`, `NATO`, `Xinhua`, `WaPo`, `UK Government`, `Translation`, `The White House`, `The Times`, `The Information`, `The Guardian`, `Sky News`, `SEC Website`, `SEC Filing`, `Semafor`, `SCMP`, `PBoC`, `Patent Scope`, `NYP`, `NYT`, `FOX`, `Canada Newswire`, `Canada Government`, `Business Wire`, `BILD`, `Barrons`, `Axios`, `AFP`, `ABC`, `APNewsAlert`, `AP`, `CBS`, `CBOE Website`, `Fortune`, `Forbes`, `Federal Register`, `EU Commission`, `DOJ Website`, `NBC`, `Global Times`, `Nikkei`, `CCTV`, `CFTC Website`, `MSCI`, `Federal Reserve`, `World Trade Organization`, `Yicai`, `PayPal`, `Crypto in America`, `SEC HongKong`, `ENS`, `UK SFO`, `Fox Business`, `TASS`, `Hadelsblatt`, `Welt`, `Handelsblatt`, `Ambrey`, `ECB`, `Adweek`, `Puck`, `Washington Examiner`, `The Sun`, `Dailywire`, `Breitbart`, `LBC`, `Google`, `TIME`, `CNBC TV`, `N12 TV`, `Israel Government`, `The i Paper`, `TMZ`, `RIA`, `The Mirror`, `Middle East Eye`, `The Spectator`, `BOE`, `OpenAI`, `Substack`, `MMSnews`, `mlmonchain`, `farsna`, `OFAC`, `WSJ`, `Ynet`, `Der Spiegel`, `Anthropic`, `FNN`, `IFR`, `PBS`, `Nasdaq`, `Robinhood`, `BFM`, `NOTUS`, `Kyodo`, `Fitch Ratings`, `Moody's Ratings`, `TV Asahi`, `TBS`, `Jiemian`, `FOX TV`, `Iran TV`, `DPA`, `Globe and Mail`, `Microsoft`, `UDN`, `Hunterbrook`, `CBC`, `CTV`, `Kommersant`, `Vedomosti`, `FBI`, `Consensys`, `FromIran`, `YNA`, `Vesti`, `Washington Sun`, `USA Today`, `NPR`, `Punchbowl`, `WiWo`, `DB News`, `Coin Blogs`, `Haaretz`, `Japan Government`, `DOD`, `Nvidia`, `CLS`, `MKTNews`, `X-Watch`, `MOFCOM`, `CTEE`, `Jiji`, `TheElec`, `AccessNewswire`, `AlJazeera`, `DigiTimes`, `Chosun`, `IRNA`, `Ukrinform`, `ETNews`, `TrendForce`, `StatusPage`, `BOC`, `Amazon`, `Maeil Business`, `Apple`, `JD`, `TSMC`, `SK hynix`, `NetEase`, `Houthi Military`, `Baidu`, `Meta`, `NYAG`, `investingLive`, `FinancialJuice`, `Discord`, `Daily Signal`
+
+</details>
 
 ## Authentication
 
@@ -58,14 +63,14 @@ Authorization: Bearer $OPENNEWS_TOKEN
 
 ### 1. Get News Sources
 
-Fetch the full engine tree with all 6 categories and 85+ sources.
+Fetch the full engine tree with all 4 categories and 220+ sources.
 
 ```bash
 curl -s -H "Authorization: Bearer $OPENNEWS_TOKEN" \
   "https://ai.6551.io/open/news_type"
 ```
 
-Returns a tree with engine types (`news` — 55 sources, `listing` — 9 exchanges, `onchain` — 2 Hyperliquid trackers, `meme` — 1 sentiment source, `market` — 6 anomaly signals, `prediction` — 12 AI prediction signals) and their sub-categories.
+Returns a tree with engine types (`news`, `listing`, `meme`, `market`) and their sub-categories. Use each category's `code` as the news type in filters. Codes are case-sensitive and matched exactly: `FT`, not `Financial Times`; `binance`, not `Binance`, under `listing`.
 
 ### 2. Search News
 
@@ -129,7 +134,7 @@ Important: You need to understand the user's query intent and perform word segme
 
 ## Strategy History Operations
 
-These authenticated endpoints query the current user's strategy configuration and historical strategy-triggered events. Each call consumes 1 quota. Create and manage strategies at https://app.newsliquid.com/strategy.
+These authenticated endpoints query the current user's strategy configuration and historical strategy-triggered events. Create and manage strategies at https://app.newsliquid.com/strategy.
 
 ### 1. Get Strategy List
 
@@ -186,8 +191,8 @@ Subscribe example:
   "method": "news.subscribe",
   "params": {
     "engineTypes": {
-      "news": ["Bloomberg", "CoinDesk"],
-      "onchain": []
+      "news": ["Bloomberg", "Coindesk"],
+      "market": []
     },
     "coins": ["BTC", "ETH"],
     "hasCoin": true
@@ -501,7 +506,7 @@ curl -s -X GET "https://ai.6551.io/open/free_hot?category=macro&subcategory=defi
 
 ## Notes
 
-- **Primary API**: Get your token at https://app.newsliquid.com/mcp for full access to 85+ sources with advanced search
+- **Primary API**: Get your token at https://app.newsliquid.com/mcp for full access to 220+ sources with advanced search
 - **Free API**: Use free endpoints as fallback when token is unavailable (limited to curated hot news)
 - Rate limits apply; max 100 results per request for authenticated API
 - AI ratings may not be available on all articles (check `status == "done"`)

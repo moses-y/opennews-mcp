@@ -1,6 +1,6 @@
 <p align="center">
   <b>OpenNews MCP Server</b><br>
-  85+ Real-time Data Sources · 6 Engine Categories · AI Ratings · Trading Signals
+  220+ Real-time Data Sources · 4 Engine Categories · AI Ratings · Trading Signals
 </p>
 
 <p align="center">
@@ -56,76 +56,232 @@ Steps:
 
 ---
 
-## Data Sources — 85+ Sources Across 6 Categories
+## Data Sources — 220+ Sources Across 4 Categories
 
 | Category | Count | Key Sources |
 |----------|-------|-------------|
-| **News** | 55 | Bloomberg, Reuters, Financial Times, CNBC, CNN, BBC, Fox Business, CoinDesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, A16Z, TechCrunch, Wired, Politico, Business Insider, Twitter/X, Telegram, Weibo, Truth Social, U.S. Treasury, ECB, TASS, Handelsblatt, Welt, Ambrey, MS NOW, PR Newswire, GlobeNewswire, Business Wire, Coinbase, and more |
-| **Listing** | 9 | Binance, Coinbase, OKX, Bybit, Upbit, Bithumb, Robinhood, Hyperliquid, Aster |
-| **OnChain** | 2 | Hyperliquid Whale Trade, Hyperliquid Large Position |
+| **News** | 208 | Bloomberg, Reuters, FT, DJ (Dow Jones / WSJ), AP, AFP, CNBC, CNN, BBC, NYT, WaPo, Nikkei, Xinhua, jin10, CLS, Coindesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, Twitter, X-Watch, Telegram, Weibo, Truth Social, The White House, Treasury, Federal Reserve, SEC Website, SEC Filing, ECB, PBoC, PRNewswire, GlobeNewswire, Business Wire, Nvidia, TSMC, OpenAI, Anthropic, and more |
+| **Listing** | 9 | binance, coinbase, okx, bybit, upbit, bithumb, robinhood, hyperliquid, aster |
 | **Meme** | 1 | Twitter meme coin social sentiment |
-| **Market** | 6 | Price Change, Funding Rate, Funding Rate Difference, Large Liquidation, Market Trends, OI Change |
-| **Prediction** | 12 | CORRELATION_LOGICAL, SMART_MONEY_TRADE, PRICE_SPIKE, CLUSTER_ENTRY, WHALE_POSITION, NEW_WALLET_TRADE, INSIDER_PATTERN, CORRELATION_NARRATIVE, CORRELATION_HEDGE, CORRELATION_ENTITY_GEO, CORRELATION_CAUSAL, SETTLEMENT_ARBITRAGE |
+| **Market** | 8 | price_change, funding_rate, funding_diff, liquidation, oi_change, smart_money, stock_deviation, option_flow |
 
 All articles are **AI-analyzed** with impact score (0-100), trading signal (long/short/neutral), and bilingual summaries (EN/ZH).
 
+Source codes are case-sensitive and matched exactly. `get_news_sources` always returns the current list.
+
 <details>
-<summary><b>News — 55 sources</b> (engineType: "news") — Premium financial & crypto media, government agencies, social platforms</summary>
+<summary><b>News — 208 sources</b> (engineType: "news") — Premium financial & crypto media, government agencies, social platforms</summary>
 
 | Source Code | Description |
 |-------------|-------------|
+| 6551News | 6551 platform original analysis |
+| 6551Tradfi | 6551 traditional finance news |
+| GlobeNewswire | GlobeNewswire — press releases |
+| 6551OnChain | Institutional activity |
+| tradfinews | tradfinews |
+| apewirenews | apewirenews |
+| GitHub | GitHub repository activity |
+| BWEnews | BWE news wire |
 | Bloomberg | Bloomberg — top-tier financial news |
 | Reuters | Reuters — global wire service |
-| Financial Times | Financial Times — premium business news |
-| CNBC | CNBC — financial television |
-| CNN | CNN — US news network |
-| BBC | BBC — British Broadcasting Corporation |
-| Fox Business | Fox Business — US financial news |
-| CoinDesk | CoinDesk — leading crypto media |
-| Cointelegraph | Cointelegraph — crypto media |
-| The Block | The Block — crypto data & journalism |
-| Blockworks | Blockworks — crypto-native media |
-| Decrypt | Decrypt — crypto & web3 media |
-| DlNews | DL News — crypto investigative journalism |
-| A16Z | a16z (Andreessen Horowitz) — leading crypto VC |
-| TechCrunch | TechCrunch — tech & startup news |
-| Wired | Wired magazine — tech journalism |
-| Politico | Politico — US & EU political news |
-| Business Insider | Business Insider |
-| Twitter/X | Twitter/X posts from crypto influencers |
-| X / Twitter Profile | Twitter/X profile changes (name, bio updates) |
-| Telegram | Telegram channels |
-| Weibo | Weibo — Chinese social media |
-| Truth Social | Truth Social — Trump's social platform |
-| U.S. Treasury | U.S. Treasury Department — official statements |
-| U.S. Trade Representative | USTR — trade policy announcements |
-| ECB | European Central Bank — official communications |
-| TASS | TASS — Russian state news agency |
-| Interfax | Interfax — Russian news agency |
-| Handelsblatt | Handelsblatt — German business newspaper |
-| Hadelsblatt | Hadelsblatt — German business |
-| Welt | Welt — German newspaper |
-| Telegraph | The Telegraph — UK news |
-| MS NOW | MS NOW (formerly MSNBC) — US cable news |
-| Ambrey | Ambrey — maritime & geopolitical intelligence |
-| PR Newswire | PR Newswire — press releases |
-| GlobeNewswire | GlobeNewswire — press releases |
-| Business Wire | Business Wire — press releases |
-| Coinbase | Coinbase announcements & blog |
-| Binance | Binance announcements & blog |
 | jin10 | Jin10 — Chinese financial data flash news |
-| The Big Whale | The Big Whale — European crypto media |
-| The Verge | The Verge — tech media |
-| Techinasia | Tech in Asia — Asian tech news |
-| Medium | Medium blog posts |
-| Chainwire | Chainwire — crypto press releases |
-| Token Relations | Token relations & partnerships |
-| Crypto Narratives | Crypto narrative tracking |
-| Crypto in America | Crypto in America coverage |
-| 6551News | 6551 platform original analysis |
-| BWEnews | BWE news wire |
+| A16Z | a16z (Andreessen Horowitz) — leading crypto VC |
 | AGGRNEWS | Aggregated news feed |
 | Velo | Velo data intelligence |
+| BBC | BBC — British Broadcasting Corporation |
+| Binance | Binance announcements & blog |
+| Blockworks | Blockworks — crypto-native media |
+| Business Insider | Business Insider |
+| Chainwire | Chainwire — crypto press releases |
+| CNBC | CNBC — financial television |
+| CNN | CNN — US news network |
+| Coindesk | CoinDesk — leading crypto media |
+| Cointelegraph | Cointelegraph — crypto media |
+| Crypto Narratives | Crypto narrative tracking |
+| Decrypt | Decrypt — crypto & web3 media |
+| DJ | Dow Jones / The Wall Street Journal |
+| DlNews | DL News — crypto investigative journalism |
+| FT | Financial Times — premium business news |
+| Interfax | Interfax — Russian news agency |
+| Medium | Medium blog posts |
+| Miami Herald | Miami Herald |
+| MS NOW | MS NOW (formerly MSNBC) — US cable news |
+| Politico | Politico — US & EU political news |
+| PRNewswire | PR Newswire — press releases |
+| Techcrunch | TechCrunch — tech & startup news |
+| Techinasia | Tech in Asia — Asian tech news |
+| Telegram | Telegram channels |
+| Telegraph | The Telegraph — UK news |
+| The Big Whale | The Big Whale — European crypto media |
+| The Block | The Block — crypto data & journalism |
+| The Verge | The Verge — tech media |
+| Token Relations | Token relations & partnerships |
+| Treasury | U.S. Treasury Department — official statements |
+| Truth Social | Truth Social — Trump's social platform |
+| Twitter | Twitter/X posts from crypto influencers |
+| Twitter Profile | Twitter/X profile changes (name, bio updates) |
+| USTR | USTR — trade policy announcements |
+| Weibo | Weibo — Chinese social media |
+| Wired | Wired magazine — tech journalism |
+| Coinbase | Coinbase announcements & blog |
+| NATO | NATO |
+| Xinhua | Xinhua News Agency |
+| WaPo | The Washington Post |
+| UK Government | UK Government |
+| Translation | Translation Source |
+| The White House | The White House |
+| The Times | The Times |
+| The Information | The Information |
+| The Guardian | The Guardian |
+| Sky News | Sky News |
+| SEC Website | SEC (U.S. Securities and Exchange Commission) |
+| SEC Filing | SEC Filing |
+| Semafor | Semafor |
+| SCMP | South China Morning Post |
+| PBoC | People's Bank of China |
+| Patent Scope | Patent Scope |
+| NYP | New York Post |
+| NYT | The New York Times |
+| FOX | Fox News |
+| Canada Newswire | Canada Newswire |
+| Canada Government | Canada Government |
+| Business Wire | Business Wire — press releases |
+| BILD | BILD |
+| Barrons | Barrons |
+| Axios | Axios |
+| AFP | Agence France-Presse |
+| ABC | ABC |
+| APNewsAlert | AP News Alert |
+| AP | Associated Press |
+| CBS | CBS News |
+| CBOE Website | CBOE |
+| Fortune | Fortune |
+| Forbes | Forbes |
+| Federal Register | Federal Register |
+| EU Commission | EU Commission |
+| DOJ Website | U.S. Department of Justice |
+| NBC | NBC News |
+| Global Times | Global Times |
+| Nikkei | Nikkei |
+| CCTV | CCTV News |
+| CFTC Website | CFTC (Commodity Futures Trading Commission) |
+| MSCI | MSCI |
+| Federal Reserve | Federal Reserve |
+| World Trade Organization | World Trade Organization |
+| Yicai | Yicai |
+| PayPal | PayPal |
+| Crypto in America | Crypto in America coverage |
+| SEC HongKong | Hong Kong Securities and Futures Commission |
+| ENS | ENS |
+| UK SFO | UK Serious Fraud Office |
+| Fox Business | Fox Business — US financial news |
+| TASS | TASS — Russian state news agency |
+| Hadelsblatt | Hadelsblatt — German business |
+| Welt | Welt — German newspaper |
+| Handelsblatt | Handelsblatt — German business newspaper |
+| Ambrey | Ambrey — maritime & geopolitical intelligence |
+| ECB | European Central Bank — official communications |
+| Adweek | Adweek |
+| Puck | Puck |
+| Washington Examiner | Washington Examiner |
+| The Sun | The Sun |
+| Dailywire | Dailywire |
+| Breitbart | Breitbart |
+| LBC | LBC |
+| Google | Google |
+| TIME | TIME magazine |
+| CNBC TV | CNBC TV |
+| N12 TV | N12 — Israeli TV |
+| Israel Government | Israeli government |
+| The i Paper | The i Paper |
+| TMZ | TMZ |
+| RIA | RIA Novosti — Russian news agency |
+| The Mirror | The Mirror |
+| Middle East Eye | Middle East Eye |
+| The Spectator | The Spectator |
+| BOE | Bank of England |
+| OpenAI | OpenAI |
+| Substack | Substack |
+| MMSnews | MMSnews |
+| mlmonchain | mlmonchain |
+| farsna | Fars News Agency — Iran |
+| OFAC | OFAC |
+| WSJ | WSJ |
+| Ynet | Ynet |
+| Der Spiegel | Der Spiegel |
+| Anthropic | Anthropic |
+| FNN | FNN |
+| IFR | International Financing Review |
+| PBS | PBS |
+| Nasdaq | Nasdaq |
+| Robinhood | Robinhood |
+| BFM | BFM |
+| NOTUS | NOTUS |
+| Kyodo | Kyodo |
+| Fitch Ratings | Fitch Ratings |
+| Moody's Ratings | Moody's Ratings |
+| TV Asahi | TV Asahi |
+| TBS | TBS |
+| Jiemian | Jiemian |
+| FOX TV | FOX TV |
+| Iran TV | Iran TV |
+| DPA | dpa — German news agency |
+| Globe and Mail | Globe and Mail |
+| Microsoft | Microsoft |
+| UDN | United Daily News — Taiwan |
+| Hunterbrook | Hunterbrook |
+| CBC | CBC |
+| CTV | CTV |
+| Kommersant | Kommersant |
+| Vedomosti | Vedomosti |
+| FBI | FBI |
+| Consensys | Consensys |
+| FromIran | FromIran |
+| YNA | Yonhap — Korean news agency |
+| Vesti | Vesti |
+| Washington Sun | Washington Sun |
+| USA Today | USA Today |
+| NPR | NPR |
+| Punchbowl | Punchbowl |
+| WiWo | WirtschaftsWoche — Germany |
+| DB News | DB News |
+| Coin Blogs | Coin Blogs |
+| Haaretz | Haaretz |
+| Japan Government | Japan Government |
+| DOD | U.S. Department of Defense |
+| Nvidia | NVIDIA newsroom and developer blog |
+| CLS | CLS (Cailian Press) |
+| MKTNews | MKTNews |
+| X-Watch | Selected X accounts: wire services, officials, tech and AI companies |
+| MOFCOM | China Ministry of Commerce |
+| CTEE | Commercial Times — Taiwan |
+| Jiji | Jiji Press |
+| TheElec | TheElec |
+| AccessNewswire | ACCESS Newswire |
+| AlJazeera | Al Jazeera |
+| DigiTimes | DigiTimes |
+| Chosun | Chosun Ilbo |
+| IRNA | IRNA |
+| Ukrinform | Ukrinform |
+| ETNews | ETNews |
+| TrendForce | TrendForce |
+| StatusPage | Service status pages |
+| BOC | BOC |
+| Amazon | Amazon |
+| Maeil Business | Maeil Business |
+| Apple | Apple |
+| JD | JD.com |
+| TSMC | TSMC |
+| SK hynix | SK hynix |
+| NetEase | NetEase |
+| Houthi Military | Houthi Military Spokesman |
+| Baidu | Baidu |
+| Meta | Meta |
+| NYAG | New York Attorney General |
+| investingLive | investingLive |
+| FinancialJuice | FinancialJuice |
+| Discord | Discord |
+| Daily Signal | Daily Signal |
 
 </details>
 
@@ -134,25 +290,15 @@ All articles are **AI-analyzed** with impact score (0-100), trading signal (long
 
 | Source Code | Description |
 |-------------|-------------|
-| Binance | Binance new token listings |
-| Coinbase | Coinbase new token listings |
-| OKX | OKX new token listings |
-| Bybit | Bybit new token listings |
-| Upbit | Upbit (Korean exchange) listings |
-| Bithumb | Bithumb (Korean exchange) listings |
-| Robinhood | Robinhood crypto listings |
-| Hyperliquid | Hyperliquid perp listings |
-| Aster | Aster exchange listings |
-
-</details>
-
-<details>
-<summary><b>OnChain — 2 sources</b> (engineType: "onchain") — Hyperliquid whale trades and large position activity</summary>
-
-| Source Code | Description |
-|-------------|-------------|
-| Hyperliquid Whale Trade | Hyperliquid whale trade alerts |
-| Hyperliquid Large Position | Hyperliquid large position changes |
+| binance | Binance new token listings |
+| coinbase | Coinbase new token listings |
+| okx | OKX new token listings |
+| bybit | Bybit new token listings |
+| upbit | Upbit (Korean exchange) listings |
+| bithumb | Bithumb (Korean exchange) listings |
+| robinhood | Robinhood crypto listings |
+| hyperliquid | Hyperliquid perp listings |
+| aster | Aster exchange listings |
 
 </details>
 
@@ -161,41 +307,23 @@ All articles are **AI-analyzed** with impact score (0-100), trading signal (long
 
 | Source Code | Description |
 |-------------|-------------|
-| Twitter | Twitter/X meme coin discussions & viral posts |
+| twitter | Twitter/X meme coin discussions & viral posts |
 
 </details>
 
 <details>
-<summary><b>Market — 6 sources</b> (engineType: "market") — Market anomaly detection and quantitative signals</summary>
+<summary><b>Market — 8 sources</b> (engineType: "market") — Market anomaly detection and quantitative signals</summary>
 
 | Source Code | Description |
 |-------------|-------------|
-| Price Change | Significant price movements (pumps/dumps) |
-| Funding Rate | Funding rate anomalies (perp futures) |
-| Funding Rate Difference | Cross-exchange funding rate divergences |
-| Large Liquidation | Large liquidation events |
-| Market Trends | Overall market trend shifts |
-| OI Change | Open interest significant changes |
-
-</details>
-
-<details>
-<summary><b>Prediction — 12 sources</b> (engineType: "prediction") — AI-powered prediction and correlation signals</summary>
-
-| Source Code | Description |
-|-------------|-------------|
-| CORRELATION_LOGICAL | Logical correlation analysis |
-| SMART_MONEY_TRADE | Smart money trade tracking |
-| PRICE_SPIKE | Price spike detection |
-| CLUSTER_ENTRY | Cluster entry signals |
-| WHALE_POSITION | Whale position monitoring |
-| NEW_WALLET_TRADE | New wallet trade detection |
-| INSIDER_PATTERN | Insider pattern recognition |
-| CORRELATION_NARRATIVE | Narrative correlation analysis |
-| CORRELATION_HEDGE | Hedge correlation analysis |
-| CORRELATION_ENTITY_GEO | Geopolitical entity correlation |
-| CORRELATION_CAUSAL | Causal correlation analysis |
-| SETTLEMENT_ARBITRAGE | Settlement arbitrage signals |
+| price_change | Significant price movements (pumps/dumps) |
+| funding_rate | Funding rate anomalies (perp futures) |
+| funding_diff | Cross-exchange funding rate divergences |
+| liquidation | Large liquidation events |
+| oi_change | Open interest significant changes |
+| smart_money | Smart money position changes |
+| stock_deviation | Stock price deviation |
+| option_flow | US options volume surges |
 
 </details>
 
@@ -211,7 +339,7 @@ After connecting, just tell your AI assistant:
 | "Search SEC regulation news" | Full-text keyword search |
 | "BTC related news" | Filter by coin |
 | "Bloomberg articles" | Filter by source |
-| "On-chain events" | Filter by engine type (onchain) |
+| "Market anomaly signals" | Filter by engine type (market) |
 | "Important news with AI score above 80" | High score filtering |
 | "Bullish signals" | Filter by trading signal (long) |
 | "Subscribe to real-time news" | WebSocket live updates |
@@ -222,13 +350,13 @@ After connecting, just tell your AI assistant:
 
 | Category | Tool | Description |
 |----------|------|-------------|
-| Discovery | `get_news_sources` | Full engine tree — all 6 categories and 85+ sources with metadata |
+| Discovery | `get_news_sources` | Full engine tree — all 4 categories and 220+ sources with metadata |
 | | `list_news_types` | Flat list of all source codes for filtering |
-| Search | `get_latest_news` | Latest articles across all 85+ sources |
+| Search | `get_latest_news` | Latest articles across all 220+ sources |
 | | `search_news` | Full-text keyword search across all sources |
 | | `search_news_by_coin` | By coin (BTC, ETH, SOL...) across all sources |
 | | `get_news_by_source` | By specific source (e.g. engine_type="news", news_type="Bloomberg") |
-| | `get_news_by_engine` | By category: news, listing, onchain, meme, market, prediction |
+| | `get_news_by_engine` | By category: news, listing, meme, market |
 | | `search_news_advanced` | Multi-filter: coins + keywords + engine types combined |
 | AI | `get_high_score_news` | High AI impact score articles (0-100 scale) |
 | | `get_news_by_signal` | By AI trading signal: long / short / neutral |
@@ -287,7 +415,7 @@ Also supports `config.json` in project root (env vars take precedence):
 
 ## Strategy History Tools
 
-Requires an OpenNews API token and an eligible subscription. Create and manage strategies at [https://app.newsliquid.com/strategy](https://app.newsliquid.com/strategy). Each REST/MCP call consumes 1 quota.
+Requires an OpenNews API token and an eligible subscription. Create and manage strategies at [https://app.newsliquid.com/strategy](https://app.newsliquid.com/strategy).
 
 - `get_strategy_list(limit=20, page=1)`: returns strategy `id`, `name`, `description`, `enabled`, and `createdAt`.
 - `get_strategy_hits(strategy_id=42, limit=20, page=1)`: returns historical triggered events for that strategy. Hit items use the same news-like payload shape as `strategy.triggered`, including nested `strategy`, `coins`, `aiRating`, `source`, `description`, `relatedAddress`, and metric fields when available.
@@ -347,8 +475,8 @@ Client sends:
   "method": "news.subscribe",
   "params": {
     "engineTypes": {
-      "news": ["Bloomberg", "CoinDesk"],
-      "onchain": []
+      "news": ["Bloomberg", "Coindesk"],
+      "market": []
     },
     "coins": ["BTC", "ETH"],
     "hasCoin": true
@@ -375,8 +503,8 @@ Server returns:
 
 **Filter Parameters** (all optional):
 - `engineTypes`: Object mapping engine type to news type codes
-  - Key: Engine type (e.g., `"news"`, `"onchain"`, `"listing"`, `"meme"`, `"market"`, `"prediction"`)
-  - Value: Array of news type codes (e.g., `["Bloomberg", "CoinDesk"]`)
+  - Key: Engine type (e.g., `"news"`, `"listing"`, `"meme"`, `"market"`)
+  - Value: Array of news type codes (e.g., `["Bloomberg", "Coindesk"]`)
   - Empty array `[]` means all news types under that engine
   - Use `list_news_types` tool to get available codes
 - `coins`: Array of coin symbols (e.g., `["BTC", "ETH"]`)

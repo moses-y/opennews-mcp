@@ -10,31 +10,24 @@ from opennews_mcp.config import require_token
 async def get_news_sources(ctx: Context) -> dict:
     """Get all available market news source categories and their metadata.
 
-    This platform aggregates 85+ real-time data sources across 6 engine categories:
+    This platform aggregates 220+ real-time data sources across 4 engine categories.
+    Names below are exact, case-sensitive source codes.
 
-    NEWS (55 sources): Bloomberg, Reuters, Financial Times, CNBC, CNN, BBC, Fox Business,
-      CoinDesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, A16Z, TechCrunch,
-      Wired, Politico, Business Insider, Twitter/X, Telegram, Weibo, Truth Social,
-      U.S. Treasury, ECB, TASS, Handelsblatt, Welt, Ambrey, MS NOW,
-      PR Newswire, GlobeNewswire, Business Wire, Coinbase, and more. Useful for crypto, U.S. equities, macro,
-      semiconductors, AI infrastructure, supply chains, commodities, rates, policy,
-      and market-moving social/news signals.
+    NEWS (208 sources): Bloomberg, Reuters, FT, DJ (Dow Jones / WSJ), AP, AFP, CNBC, CNN,
+      BBC, NYT, WaPo, Nikkei, Xinhua, jin10, CLS, Coindesk, Cointelegraph, The Block,
+      Blockworks, Decrypt, DlNews, Twitter, X-Watch, Telegram, Weibo, Truth Social, The
+      White House, Treasury, Federal Reserve, SEC Website, SEC Filing, ECB, PBoC,
+      PRNewswire, GlobeNewswire, Business Wire, Nvidia, TSMC, OpenAI, Anthropic, and more.
+      Useful for crypto, U.S. equities, macro, semiconductors, AI infrastructure, supply
+      chains, commodities, rates, policy, and market-moving social/news signals.
 
-    LISTING (9 sources): Binance, Coinbase, OKX, Bybit, Upbit, Bithumb, Robinhood,
-      Hyperliquid, Aster — new token listing announcements from major exchanges.
+    LISTING (9 sources): binance, coinbase, okx, bybit, upbit, bithumb, robinhood,
+      hyperliquid, aster — new token listing announcements from major exchanges.
 
-    ONCHAIN (2 sources): Hyperliquid Whale Trade, Hyperliquid Large Position —
-      Hyperliquid whale trades and large position activity.
+    MEME (1 source): twitter — meme coin social sentiment tracking.
 
-    MEME (1 source): Twitter — meme coin social sentiment tracking.
-
-    MARKET (6 sources): Price Change, Funding Rate, Funding Rate Difference,
-      Large Liquidation, Market Trends, OI Change — quantitative market anomaly signals.
-
-    PREDICTION (12 sources): CORRELATION_LOGICAL, SMART_MONEY_TRADE, PRICE_SPIKE,
-      CLUSTER_ENTRY, WHALE_POSITION, NEW_WALLET_TRADE, INSIDER_PATTERN,
-      CORRELATION_NARRATIVE, CORRELATION_HEDGE, CORRELATION_ENTITY_GEO,
-      CORRELATION_CAUSAL, SETTLEMENT_ARBITRAGE — AI-powered prediction signals.
+    MARKET (8 sources): price_change, funding_rate, funding_diff, liquidation, oi_change,
+      smart_money, stock_deviation, option_flow — quantitative market anomaly signals.
 
     Returns a tree structure with all engine types and their sub-categories.
     Use this first to discover what sources are available before searching.
@@ -84,7 +77,7 @@ async def list_news_types(ctx: Context) -> dict:
     """
     if (err := require_token()):
         return err
-    # See get_news_sources for the full 85+ source catalog.
+    # See get_news_sources for the full 220+ source catalog.
     api = ctx.request_context.lifespan_context.api
 
     try:

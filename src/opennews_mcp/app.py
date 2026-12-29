@@ -42,23 +42,18 @@ async def app_lifespan(server: FastMCP) -> AsyncIterator[AppContext]:
 _INSTRUCTIONS = """\
 OpenNews MCP — Real-time crypto & financial news aggregator powered by 6551.io.
 
-Aggregates 85+ data sources across 6 engine categories:
-- NEWS (55 sources): Bloomberg, Reuters, Financial Times, CNBC, CNN, BBC, Fox Business, \
-CoinDesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, A16Z, TechCrunch, Wired, \
-Politico, Business Insider, Twitter/X, Telegram, Weibo, Truth Social, U.S. Treasury, ECB, \
-TASS, Handelsblatt, Welt, Ambrey, MS NOW, PR Newswire, GlobeNewswire, Business Wire, \
-Coinbase, and more.
-- LISTING (9 sources): Binance, Coinbase, OKX, Bybit, Upbit, Bithumb, Robinhood, \
-Hyperliquid, Aster — new token listing announcements.
-- ONCHAIN (2 sources): Hyperliquid Whale Trade, Hyperliquid Large Position — \
-Hyperliquid whale trades and large position activity.
-- MEME (1 source): Twitter meme coin social sentiment.
-- MARKET (6 sources): Price Change, Funding Rate, Funding Rate Difference, \
-Large Liquidation, Market Trends, OI Change — quantitative market signals.
-- PREDICTION (12 sources): CORRELATION_LOGICAL, SMART_MONEY_TRADE, PRICE_SPIKE, \
-CLUSTER_ENTRY, WHALE_POSITION, NEW_WALLET_TRADE, INSIDER_PATTERN, \
-CORRELATION_NARRATIVE, CORRELATION_HEDGE, CORRELATION_ENTITY_GEO, \
-CORRELATION_CAUSAL, SETTLEMENT_ARBITRAGE — AI-powered prediction signals.
+Aggregates 220+ data sources across 4 engine categories. Names below are exact, case-sensitive \
+source codes; call get_news_sources for the full current list:
+- NEWS (208 sources): Bloomberg, Reuters, FT, DJ (Dow Jones / WSJ), AP, AFP, CNBC, CNN, BBC, \
+NYT, WaPo, Nikkei, Xinhua, jin10, CLS, Coindesk, Cointelegraph, The Block, Blockworks, Decrypt, \
+DlNews, Twitter, X-Watch, Telegram, Weibo, Truth Social, The White House, Treasury, Federal \
+Reserve, SEC Website, SEC Filing, ECB, PBoC, PRNewswire, GlobeNewswire, Business Wire, Nvidia, \
+TSMC, OpenAI, Anthropic, and more.
+- LISTING (9 sources): binance, coinbase, okx, bybit, upbit, bithumb, robinhood, hyperliquid, \
+aster — new token listing announcements.
+- MEME (1 source): twitter — meme coin social sentiment.
+- MARKET (8 sources): price_change, funding_rate, funding_diff, liquidation, oi_change, \
+smart_money, stock_deviation, option_flow — quantitative market signals.
 
 All articles are AI-analyzed with impact score (0-100), trading signal (long/short/neutral), \
 and bilingual summaries (EN/ZH).

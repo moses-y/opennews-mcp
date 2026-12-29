@@ -1,6 +1,6 @@
 <p align="center">
   <b>OpenNews MCP Server</b><br>
-  85+ 실시간 데이터 소스 · 6개 엔진 카테고리 · AI 평가 · 트레이딩 시그널
+  220+ 실시간 데이터 소스 · 4개 엔진 카테고리 · AI 평가 · 트레이딩 시그널
 </p>
 
 <p align="center">
@@ -56,76 +56,232 @@ opennews-mcp MCP 서버를 검토하고 설치해주세요. 프로젝트는 로�
 
 ---
 
-## 데이터 소스 — 6개 카테고리 85+ 소스
+## 데이터 소스 — 4개 카테고리 220+ 소스
 
 | 카테고리 | 수량 | 주요 소스 |
 |---------|------|----------|
-| **News** | 55 | Bloomberg, Reuters, Financial Times, CNBC, CNN, BBC, Fox Business, CoinDesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, A16Z, TechCrunch, Wired, Politico, Business Insider, Twitter/X, Telegram, Weibo, Truth Social, U.S. Treasury, ECB, TASS, Handelsblatt, Welt, Ambrey, MS NOW, PR Newswire, GlobeNewswire, Business Wire, Coinbase 등 |
-| **Listing** | 9 | Binance, Coinbase, OKX, Bybit, Upbit, Bithumb, Robinhood, Hyperliquid, Aster |
-| **OnChain** | 2 | Hyperliquid Whale Trade, Hyperliquid Large Position |
+| **News** | 208 | Bloomberg, Reuters, FT, DJ (Dow Jones / WSJ), AP, AFP, CNBC, CNN, BBC, NYT, WaPo, Nikkei, Xinhua, jin10, CLS, Coindesk, Cointelegraph, The Block, Blockworks, Decrypt, DlNews, Twitter, X-Watch, Telegram, Weibo, Truth Social, The White House, Treasury, Federal Reserve, SEC Website, SEC Filing, ECB, PBoC, PRNewswire, GlobeNewswire, Business Wire, Nvidia, TSMC, OpenAI, Anthropic 등 |
+| **Listing** | 9 | binance, coinbase, okx, bybit, upbit, bithumb, robinhood, hyperliquid, aster |
 | **Meme** | 1 | Twitter 밈코인 소셜 센티먼트 |
-| **Market** | 6 | Price Change, Funding Rate, Funding Rate Difference, Large Liquidation, Market Trends, OI Change |
-| **Prediction** | 12 | CORRELATION_LOGICAL, SMART_MONEY_TRADE, PRICE_SPIKE, CLUSTER_ENTRY, WHALE_POSITION, NEW_WALLET_TRADE, INSIDER_PATTERN, CORRELATION_NARRATIVE, CORRELATION_HEDGE, CORRELATION_ENTITY_GEO, CORRELATION_CAUSAL, SETTLEMENT_ARBITRAGE |
+| **Market** | 8 | price_change, funding_rate, funding_diff, liquidation, oi_change, smart_money, stock_deviation, option_flow |
 
 모든 기사는 **AI 분석** 완료 — 영향도 점수(0-100), 트레이딩 시그널(long/short/neutral), 중영 이중 언어 요약 포함.
 
+소스 코드는 대소문자를 구분하며 정확히 일치해야 합니다. 최신 목록은 `get_news_sources`로 확인하세요.
+
 <details>
-<summary><b>News — 55개 소스</b> (engineType: "news") — 프리미엄 금융 및 암호화폐 미디어, 정부 기관, 소셜 플랫폼</summary>
+<summary><b>News — 208개 소스</b> (engineType: "news") — 프리미엄 금융 및 암호화폐 미디어, 정부 기관, 소셜 플랫폼</summary>
 
 | 소스 코드 | 설명 |
 |----------|------|
+| 6551News | 6551 플랫폼 오리지널 분석 |
+| 6551Tradfi | 6551 traditional finance news |
+| GlobeNewswire | GlobeNewswire — 보도자료 |
+| 6551OnChain | Institutional activity |
+| tradfinews | tradfinews |
+| apewirenews | apewirenews |
+| GitHub | GitHub repository activity |
+| BWEnews | BWE 뉴스 와이어 |
 | Bloomberg | 블룸버그 — 최상위 금융 뉴스 |
 | Reuters | 로이터 — 글로벌 통신사 |
-| Financial Times | 파이낸셜 타임스 — 프리미엄 비즈니스 뉴스 |
-| CNBC | CNBC — 금융 방송 |
-| CNN | CNN — 미국 뉴스 네트워크 |
-| BBC | BBC — 영국 방송 공사 |
-| Fox Business | Fox Business — 미국 금융 뉴스 |
-| CoinDesk | CoinDesk — 선도적 암호화폐 미디어 |
-| Cointelegraph | Cointelegraph — 암호화폐 미디어 |
-| The Block | The Block — 암호화폐 데이터 및 저널리즘 |
-| Blockworks | Blockworks — 암호화폐 네이티브 미디어 |
-| Decrypt | Decrypt — 암호화폐 및 Web3 미디어 |
-| DlNews | DL News — 암호화폐 탐사 보도 |
-| A16Z | a16z (Andreessen Horowitz) — 선도적 암호화폐 VC |
-| TechCrunch | TechCrunch — 테크 및 스타트업 뉴스 |
-| Wired | Wired — 테크 저널리즘 |
-| Politico | Politico — 미국 및 EU 정치 뉴스 |
-| Business Insider | Business Insider |
-| Twitter/X | Twitter/X 암호화폐 인플루언서 게시물 |
-| X / Twitter Profile | Twitter/X 프로필 변경 (이름, 자기소개 업데이트) |
-| Telegram | Telegram 채널 |
-| Weibo | Weibo (微博) — 중국 소셜 미디어 |
-| Truth Social | Truth Social — 트럼프 소셜 플랫폼 |
-| U.S. Treasury | 미국 재무부 — 공식 성명 |
-| U.S. Trade Representative | USTR — 무역 정책 발표 |
-| ECB | 유럽중앙은행 — 공식 커뮤니케이션 |
-| TASS | TASS — 러시아 국영 통신사 |
-| Interfax | Interfax — 러시아 통신사 |
-| Handelsblatt | Handelsblatt — 독일 비즈니스 신문 |
-| Hadelsblatt | Hadelsblatt — 독일 비즈니스 |
-| Welt | Welt — 독일 신문 |
-| Telegraph | 텔레그래프 — 영국 뉴스 |
-| MS NOW | MS NOW (구 MSNBC) — 미국 케이블 뉴스 |
-| Ambrey | Ambrey — 해양 및 지정학 인텔리전스 |
-| PR Newswire | PR Newswire — 보도자료 |
-| GlobeNewswire | GlobeNewswire — 보도자료 |
-| Business Wire | Business Wire — 보도자료 |
-| Coinbase | Coinbase 공지 및 블로그 |
-| Binance | Binance 공지 및 블로그 |
 | jin10 | 진스 데이터 — 중국 금융 속보 |
-| The Big Whale | The Big Whale — 유럽 암호화폐 미디어 |
-| The Verge | The Verge — 테크 미디어 |
-| Techinasia | Tech in Asia — 아시아 테크 뉴스 |
-| Medium | Medium 블로그 |
-| Chainwire | Chainwire — 암호화폐 보도자료 |
-| Token Relations | 토큰 관계 및 파트너십 |
-| Crypto Narratives | 암호화폐 내러티브 추적 |
-| Crypto in America | 미국 암호화폐 산업 보도 |
-| 6551News | 6551 플랫폼 오리지널 분석 |
-| BWEnews | BWE 뉴스 와이어 |
+| A16Z | a16z (Andreessen Horowitz) — 선도적 암호화폐 VC |
 | AGGRNEWS | 통합 뉴스 피드 |
 | Velo | Velo 데이터 인텔리전스 |
+| BBC | BBC — 영국 방송 공사 |
+| Binance | Binance 공지 및 블로그 |
+| Blockworks | Blockworks — 암호화폐 네이티브 미디어 |
+| Business Insider | Business Insider |
+| Chainwire | Chainwire — 암호화폐 보도자료 |
+| CNBC | CNBC — 금융 방송 |
+| CNN | CNN — 미국 뉴스 네트워크 |
+| Coindesk | CoinDesk — 선도적 암호화폐 미디어 |
+| Cointelegraph | Cointelegraph — 암호화폐 미디어 |
+| Crypto Narratives | 암호화폐 내러티브 추적 |
+| Decrypt | Decrypt — 암호화폐 및 Web3 미디어 |
+| DJ | Dow Jones / The Wall Street Journal |
+| DlNews | DL News — 암호화폐 탐사 보도 |
+| FT | 파이낸셜 타임스 — 프리미엄 비즈니스 뉴스 |
+| Interfax | Interfax — 러시아 통신사 |
+| Medium | Medium 블로그 |
+| Miami Herald | Miami Herald |
+| MS NOW | MS NOW (구 MSNBC) — 미국 케이블 뉴스 |
+| Politico | Politico — 미국 및 EU 정치 뉴스 |
+| PRNewswire | PR Newswire — 보도자료 |
+| Techcrunch | TechCrunch — 테크 및 스타트업 뉴스 |
+| Techinasia | Tech in Asia — 아시아 테크 뉴스 |
+| Telegram | Telegram 채널 |
+| Telegraph | 텔레그래프 — 영국 뉴스 |
+| The Big Whale | The Big Whale — 유럽 암호화폐 미디어 |
+| The Block | The Block — 암호화폐 데이터 및 저널리즘 |
+| The Verge | The Verge — 테크 미디어 |
+| Token Relations | 토큰 관계 및 파트너십 |
+| Treasury | 미국 재무부 — 공식 성명 |
+| Truth Social | Truth Social — 트럼프 소셜 플랫폼 |
+| Twitter | Twitter/X 암호화폐 인플루언서 게시물 |
+| Twitter Profile | Twitter/X 프로필 변경 (이름, 자기소개 업데이트) |
+| USTR | USTR — 무역 정책 발표 |
+| Weibo | Weibo (微博) — 중국 소셜 미디어 |
+| Wired | Wired — 테크 저널리즘 |
+| Coinbase | Coinbase 공지 및 블로그 |
+| NATO | NATO |
+| Xinhua | Xinhua News Agency |
+| WaPo | The Washington Post |
+| UK Government | UK Government |
+| Translation | Translation Source |
+| The White House | The White House |
+| The Times | The Times |
+| The Information | The Information |
+| The Guardian | The Guardian |
+| Sky News | Sky News |
+| SEC Website | SEC (U.S. Securities and Exchange Commission) |
+| SEC Filing | SEC Filing |
+| Semafor | Semafor |
+| SCMP | South China Morning Post |
+| PBoC | People's Bank of China |
+| Patent Scope | Patent Scope |
+| NYP | New York Post |
+| NYT | The New York Times |
+| FOX | Fox News |
+| Canada Newswire | Canada Newswire |
+| Canada Government | Canada Government |
+| Business Wire | Business Wire — 보도자료 |
+| BILD | BILD |
+| Barrons | Barrons |
+| Axios | Axios |
+| AFP | Agence France-Presse |
+| ABC | ABC |
+| APNewsAlert | AP News Alert |
+| AP | Associated Press |
+| CBS | CBS News |
+| CBOE Website | CBOE |
+| Fortune | Fortune |
+| Forbes | Forbes |
+| Federal Register | Federal Register |
+| EU Commission | EU Commission |
+| DOJ Website | U.S. Department of Justice |
+| NBC | NBC News |
+| Global Times | Global Times |
+| Nikkei | Nikkei |
+| CCTV | CCTV News |
+| CFTC Website | CFTC (Commodity Futures Trading Commission) |
+| MSCI | MSCI |
+| Federal Reserve | Federal Reserve |
+| World Trade Organization | World Trade Organization |
+| Yicai | Yicai |
+| PayPal | PayPal |
+| Crypto in America | 미국 암호화폐 산업 보도 |
+| SEC HongKong | Hong Kong Securities and Futures Commission |
+| ENS | ENS |
+| UK SFO | UK Serious Fraud Office |
+| Fox Business | Fox Business — 미국 금융 뉴스 |
+| TASS | TASS — 러시아 국영 통신사 |
+| Hadelsblatt | Hadelsblatt — 독일 비즈니스 |
+| Welt | Welt — 독일 신문 |
+| Handelsblatt | Handelsblatt — 독일 비즈니스 신문 |
+| Ambrey | Ambrey — 해양 및 지정학 인텔리전스 |
+| ECB | 유럽중앙은행 — 공식 커뮤니케이션 |
+| Adweek | Adweek |
+| Puck | Puck |
+| Washington Examiner | Washington Examiner |
+| The Sun | The Sun |
+| Dailywire | Dailywire |
+| Breitbart | Breitbart |
+| LBC | LBC |
+| Google | Google |
+| TIME | TIME magazine |
+| CNBC TV | CNBC TV |
+| N12 TV | N12 — Israeli TV |
+| Israel Government | Israeli government |
+| The i Paper | The i Paper |
+| TMZ | TMZ |
+| RIA | RIA Novosti — Russian news agency |
+| The Mirror | The Mirror |
+| Middle East Eye | Middle East Eye |
+| The Spectator | The Spectator |
+| BOE | Bank of England |
+| OpenAI | OpenAI |
+| Substack | Substack |
+| MMSnews | MMSnews |
+| mlmonchain | mlmonchain |
+| farsna | Fars News Agency — Iran |
+| OFAC | OFAC |
+| WSJ | WSJ |
+| Ynet | Ynet |
+| Der Spiegel | Der Spiegel |
+| Anthropic | Anthropic |
+| FNN | FNN |
+| IFR | International Financing Review |
+| PBS | PBS |
+| Nasdaq | Nasdaq |
+| Robinhood | Robinhood |
+| BFM | BFM |
+| NOTUS | NOTUS |
+| Kyodo | Kyodo |
+| Fitch Ratings | Fitch Ratings |
+| Moody's Ratings | Moody's Ratings |
+| TV Asahi | TV Asahi |
+| TBS | TBS |
+| Jiemian | Jiemian |
+| FOX TV | FOX TV |
+| Iran TV | Iran TV |
+| DPA | dpa — German news agency |
+| Globe and Mail | Globe and Mail |
+| Microsoft | Microsoft |
+| UDN | United Daily News — Taiwan |
+| Hunterbrook | Hunterbrook |
+| CBC | CBC |
+| CTV | CTV |
+| Kommersant | Kommersant |
+| Vedomosti | Vedomosti |
+| FBI | FBI |
+| Consensys | Consensys |
+| FromIran | FromIran |
+| YNA | Yonhap — Korean news agency |
+| Vesti | Vesti |
+| Washington Sun | Washington Sun |
+| USA Today | USA Today |
+| NPR | NPR |
+| Punchbowl | Punchbowl |
+| WiWo | WirtschaftsWoche — Germany |
+| DB News | DB News |
+| Coin Blogs | Coin Blogs |
+| Haaretz | Haaretz |
+| Japan Government | Japan Government |
+| DOD | U.S. Department of Defense |
+| Nvidia | NVIDIA newsroom and developer blog |
+| CLS | CLS (Cailian Press) |
+| MKTNews | MKTNews |
+| X-Watch | Selected X accounts: wire services, officials, tech and AI companies |
+| MOFCOM | China Ministry of Commerce |
+| CTEE | Commercial Times — Taiwan |
+| Jiji | Jiji Press |
+| TheElec | TheElec |
+| AccessNewswire | ACCESS Newswire |
+| AlJazeera | Al Jazeera |
+| DigiTimes | DigiTimes |
+| Chosun | Chosun Ilbo |
+| IRNA | IRNA |
+| Ukrinform | Ukrinform |
+| ETNews | ETNews |
+| TrendForce | TrendForce |
+| StatusPage | Service status pages |
+| BOC | BOC |
+| Amazon | Amazon |
+| Maeil Business | Maeil Business |
+| Apple | Apple |
+| JD | JD.com |
+| TSMC | TSMC |
+| SK hynix | SK hynix |
+| NetEase | NetEase |
+| Houthi Military | Houthi Military Spokesman |
+| Baidu | Baidu |
+| Meta | Meta |
+| NYAG | New York Attorney General |
+| investingLive | investingLive |
+| FinancialJuice | FinancialJuice |
+| Discord | Discord |
+| Daily Signal | Daily Signal |
 
 </details>
 
@@ -134,25 +290,15 @@ opennews-mcp MCP 서버를 검토하고 설치해주세요. 프로젝트는 로�
 
 | 소스 코드 | 설명 |
 |----------|------|
-| Binance | Binance 신규 토큰 상장 |
-| Coinbase | Coinbase 신규 토큰 상장 |
-| OKX | OKX 신규 토큰 상장 |
-| Bybit | Bybit 신규 토큰 상장 |
-| Upbit | Upbit (한국 거래소) 상장 |
-| Bithumb | Bithumb (한국 거래소) 상장 |
-| Robinhood | Robinhood 암호화폐 상장 |
-| Hyperliquid | Hyperliquid 무기한 선물 상장 |
-| Aster | Aster 거래소 상장 |
-
-</details>
-
-<details>
-<summary><b>OnChain — 2개 소스</b> (engineType: "onchain") — Hyperliquid 고래 거래 및 대형 포지션 활동</summary>
-
-| 소스 코드 | 설명 |
-|----------|------|
-| Hyperliquid Whale Trade | Hyperliquid 고래 거래 알림 |
-| Hyperliquid Large Position | Hyperliquid 대형 포지션 변동 |
+| binance | Binance 신규 토큰 상장 |
+| coinbase | Coinbase 신규 토큰 상장 |
+| okx | OKX 신규 토큰 상장 |
+| bybit | Bybit 신규 토큰 상장 |
+| upbit | Upbit (한국 거래소) 상장 |
+| bithumb | Bithumb (한국 거래소) 상장 |
+| robinhood | Robinhood 암호화폐 상장 |
+| hyperliquid | Hyperliquid 무기한 선물 상장 |
+| aster | Aster 거래소 상장 |
 
 </details>
 
@@ -161,41 +307,23 @@ opennews-mcp MCP 서버를 검토하고 설치해주세요. 프로젝트는 로�
 
 | 소스 코드 | 설명 |
 |----------|------|
-| Twitter | Twitter/X 밈코인 논의 및 바이럴 게시물 |
+| twitter | Twitter/X 밈코인 논의 및 바이럴 게시물 |
 
 </details>
 
 <details>
-<summary><b>Market — 6개 소스</b> (engineType: "market") — 시장 이상 감지 및 퀀트 시그널</summary>
+<summary><b>Market — 8개 소스</b> (engineType: "market") — 시장 이상 감지 및 퀀트 시그널</summary>
 
 | 소스 코드 | 설명 |
 |----------|------|
-| Price Change | 대폭 가격 변동 (급등/급락) |
-| Funding Rate | 펀딩비 이상 (무기한 선물) |
-| Funding Rate Difference | 거래소 간 펀딩비 차이 |
-| Large Liquidation | 대형 청산 이벤트 |
-| Market Trends | 전체 시장 추세 변화 |
-| OI Change | 미결제약정 대폭 변동 |
-
-</details>
-
-<details>
-<summary><b>Prediction — 12개 소스</b> (engineType: "prediction") — AI 예측 및 상관관계 시그널</summary>
-
-| 소스 코드 | 설명 |
-|----------|------|
-| CORRELATION_LOGICAL | 논리적 상관관계 분석 |
-| SMART_MONEY_TRADE | 스마트 머니 거래 추적 |
-| PRICE_SPIKE | 가격 급변 감지 |
-| CLUSTER_ENTRY | 클러스터 진입 시그널 |
-| WHALE_POSITION | 고래 포지션 모니터링 |
-| NEW_WALLET_TRADE | 신규 지갑 거래 감지 |
-| INSIDER_PATTERN | 내부자 패턴 인식 |
-| CORRELATION_NARRATIVE | 내러티브 상관관계 분석 |
-| CORRELATION_HEDGE | 헤지 상관관계 분석 |
-| CORRELATION_ENTITY_GEO | 지정학적 엔티티 상관관계 |
-| CORRELATION_CAUSAL | 인과 상관관계 분석 |
-| SETTLEMENT_ARBITRAGE | 결제 차익거래 시그널 |
+| price_change | 대폭 가격 변동 (급등/급락) |
+| funding_rate | 펀딩비 이상 (무기한 선물) |
+| funding_diff | 거래소 간 펀딩비 차이 |
+| liquidation | 대형 청산 이벤트 |
+| oi_change | 미결제약정 대폭 변동 |
+| smart_money | 스마트 머니 포지션 변동 |
+| stock_deviation | 주가 괴리 |
+| option_flow | 미국 주식 옵션 거래량 급증 |
 
 </details>
 
@@ -211,7 +339,7 @@ opennews-mcp MCP 서버를 검토하고 설치해주세요. 프로젝트는 로�
 | "SEC 규제 뉴스 검색" | 전문 키워드 검색 |
 | "BTC 관련 뉴스" | 코인으로 필터 |
 | "Bloomberg 기사" | 소스로 필터 |
-| "온체인 이벤트" | 엔진 유형으로 필터 (onchain) |
+| "시장 이상 시그널" | 엔진 유형으로 필터 (market) |
 | "AI 점수 80 이상 중요 뉴스" | 고점수 필터 |
 | "강세 시그널" | 트레이딩 시그널로 필터 (long) |
 | "실시간 뉴스 구독" | WebSocket 실시간 업데이트 |
@@ -222,13 +350,13 @@ opennews-mcp MCP 서버를 검토하고 설치해주세요. 프로젝트는 로�
 
 | 카테고리 | 도구 | 설명 |
 |---------|------|------|
-| 디스커버리 | `get_news_sources` | 완전한 엔진 트리 — 6개 카테고리 85+ 소스 및 메타데이터 |
+| 디스커버리 | `get_news_sources` | 완전한 엔진 트리 — 4개 카테고리 220+ 소스 및 메타데이터 |
 | | `list_news_types` | 필터용 소스 코드 플랫 리스트 |
-| 검색 | `get_latest_news` | 85+ 소스에서 최신 기사 조회 |
+| 검색 | `get_latest_news` | 220+ 소스에서 최신 기사 조회 |
 | | `search_news` | 전체 소스 대상 키워드 검색 |
 | | `search_news_by_coin` | 코인별 (BTC, ETH, SOL...) 전체 소스 대상 |
 | | `get_news_by_source` | 특정 소스 지정 (예: engine_type="news", news_type="Bloomberg") |
-| | `get_news_by_engine` | 카테고리별: news, listing, onchain, meme, market, prediction |
+| | `get_news_by_engine` | 카테고리별: news, listing, meme, market |
 | | `search_news_advanced` | 복합 필터: 코인 + 키워드 + 엔진 유형 조합 |
 | AI | `get_high_score_news` | 높은 AI 영향도 점수 기사 (0-100 스케일) |
 | | `get_news_by_signal` | AI 트레이딩 시그널별: long / short / neutral |
@@ -289,7 +417,7 @@ $env:OPENNEWS_TOKEN = "<your-token>"
 
 ## 전략 이력 도구
 
-OpenNews API Token과 대상 구독이 필요합니다. [https://app.newsliquid.com/strategy](https://app.newsliquid.com/strategy)에서 전략을 생성하고 관리하세요. 각 REST/MCP 호출은 1 quota를 사용합니다.
+OpenNews API Token과 대상 구독이 필요합니다. [https://app.newsliquid.com/strategy](https://app.newsliquid.com/strategy)에서 전략을 생성하고 관리하세요.
 
 - `get_strategy_list(limit=20, page=1)`: `id`, `name`, `description`, `enabled`, `createdAt`을 반환합니다.
 - `get_strategy_hits(strategy_id=42, limit=20, page=1)`: 전략 ID의 과거 트리거 이력을 반환합니다. 각 항목은 `strategy.triggered`와 같은 news-like payload이며 `strategy`, `coins`, `aiRating`, `source`, `description`, `relatedAddress`, metrics를 포함할 수 있습니다.
@@ -349,8 +477,8 @@ pong
   "method": "news.subscribe",
   "params": {
     "engineTypes": {
-      "news": ["Bloomberg", "CoinDesk"],
-      "onchain": []
+      "news": ["Bloomberg", "Coindesk"],
+      "market": []
     },
     "coins": ["BTC", "ETH"],
     "hasCoin": true
@@ -377,8 +505,8 @@ pong
 
 **필터 매개변수** (모두 선택사항):
 - `engineTypes`: 엔진 유형에서 뉴스 유형 코드로의 매핑 객체
-  - 키: 엔진 유형 (예: `"news"`, `"onchain"`, `"listing"`, `"meme"`, `"market"`, `"prediction"`)
-  - 값: 뉴스 유형 코드 배열 (예: `["Bloomberg", "CoinDesk"]`)
+  - 키: 엔진 유형 (예: `"news"`, `"listing"`, `"meme"`, `"market"`)
+  - 값: 뉴스 유형 코드 배열 (예: `["Bloomberg", "Coindesk"]`)
   - 빈 배열 `[]`은 해당 엔진의 모든 뉴스 유형을 의미
   - `list_news_types` 도구로 사용 가능한 코드 확인
 - `coins`: 코인 심볼 배열 (예: `["BTC", "ETH"]`)

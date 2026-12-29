@@ -10,7 +10,7 @@ from opennews_mcp.config import clamp_limit, make_serializable, require_token
 async def get_strategy_list(ctx: Context, limit: int = 20, page: int = 1) -> dict:
     """Get the authenticated user's strategy list.
 
-    Requires an OpenNews API token. Each call consumes 1 quota.
+    Requires an OpenNews API token.
     Returned strategy items include only id, name, description, enabled, and createdAt.
 
     Args:
@@ -44,7 +44,7 @@ async def get_strategy_list(ctx: Context, limit: int = 20, page: int = 1) -> dic
 async def get_strategy_hits(strategy_id: int, ctx: Context, limit: int = 20, page: int = 1) -> dict:
     """Get triggered event history for a strategy ID.
 
-    Requires an OpenNews API token. Each call consumes 1 quota.
+    Requires an OpenNews API token.
     Returned hit items use the same news-like payload shape as WebSocket
     strategy.triggered events, including nested strategy fields and optional
     aiRating, coins, relatedAddress, source, description, and metrics.
